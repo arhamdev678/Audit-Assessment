@@ -1,0 +1,6 @@
+# Keep LF line endings everywhere (matches Prettier, avoids CRLF diffs on Windows)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.ico binary

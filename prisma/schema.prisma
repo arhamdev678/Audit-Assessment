@@ -1,0 +1,14 @@
+// Prisma schema for NEXORA AI.
+// Docs: https://pris.ly/d/prisma-schema
+// Connection URL lives in prisma.config.ts (Prisma 7+); the runtime client uses @prisma/adapter-pg.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Models are added in a later step.
