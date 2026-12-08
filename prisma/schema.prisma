@@ -270,3 +270,19 @@ model ProposalItem {
   @@index([proposalId, position])
   @@map("proposal_items")
 }
+
+// ─────────────────────────────────────────────────────────────
+// Rate limiting (works across serverless instances, unlike in-memory counters)
+// ─────────────────────────────────────────────────────────────
+
+/// Fixed-window counter. `key` is "<rule>:<HMAC of IP or IP+email>", never a raw IP or email.
+model RateLimit {
+  key         String   @id @db.VarChar(128)
+  count       Int      @default(0)
+  windowStart DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([windowStart])
+  @@map("rate_limits")
+}
