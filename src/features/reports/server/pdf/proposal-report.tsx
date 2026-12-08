@@ -14,6 +14,9 @@ import {
 import { SEVERITY_COLORS, styles } from "@/features/reports/server/pdf/theme";
 import { formatDate, formatMoney, NOT_AVAILABLE } from "@/lib/format";
 
+/** Text up to this length (about a third of a page) is kept on one page with its heading. */
+const KEEP_TOGETHER_MAX_CHARS = 1500;
+
 const SEVERITY_LABELS = {
   HIGH: "High",
   MEDIUM: "Medium",
@@ -119,13 +122,16 @@ function ProposalReport({ proposal }: { proposal: ProposalView }) {
         <ServicesTable proposal={proposal} />
       )}
 
-      <SectionTitle>Timeline</SectionTitle>
-      <Text style={styles.paragraph}>
-        {proposal.timelineEstimate ? `${proposal.timelineEstimate} (${ESTIMATE})` : NOT_AVAILABLE}
-      </Text>
+      <View wrap={false}>
+        <SectionTitle>Timeline</SectionTitle>
+        <Text style={styles.paragraph}>
+          {proposal.timelineEstimate ? `${proposal.timelineEstimate} (${ESTIMATE})` : NOT_AVAILABLE}
+        </Text>
+      </View>
 
       {proposal.assumptions ? (
-        <View>
+        // Short text moves to the next page as one block, so the heading is never left alone at a page end.
+        <View wrap={proposal.assumptions.length > KEEP_TOGETHER_MAX_CHARS}>
           <SectionTitle>Assumptions</SectionTitle>
           <Text style={styles.paragraph}>{proposal.assumptions}</Text>
         </View>

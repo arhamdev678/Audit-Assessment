@@ -57,7 +57,7 @@ export function ReportDocument({ title, footerNote, children }: ReportDocumentPr
 
 export function SectionTitle({ children }: { children: ReactNode }) {
   return (
-    <Text style={styles.sectionTitle} minPresenceAhead={40}>
+    <Text style={styles.sectionTitle} minPresenceAhead={80}>
       {children}
     </Text>
   );
