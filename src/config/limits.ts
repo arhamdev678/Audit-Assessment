@@ -10,6 +10,8 @@ export const RATE_LIMITS = {
   aiRetry: { limit: 10, windowSeconds: 60 * 60 },
   /** Public follow-up requests. */
   lead: { limit: 5, windowSeconds: 60 * 60 },
+  /** PDF downloads (CPU-bound rendering). */
+  report: { limit: 30, windowSeconds: 60 * 60 },
   /** Login attempts per IP + email. */
   login: { limit: 10, windowSeconds: 15 * 60 },
 } as const satisfies Record<string, RateLimitRule>;
@@ -33,7 +35,8 @@ export const PAGESPEED = {
 export const AI = {
   timeoutMs: 45_000,
   maxRetries: 1,
-  maxOutputTokens: 4_000,
+  /** Thinking tokens count against this limit on current models, so leave headroom. */
+  maxOutputTokens: 8_000,
   /** Cap findings sent to the model to keep prompts small and grounded. */
   maxFindingsInPrompt: 40,
 } as const;

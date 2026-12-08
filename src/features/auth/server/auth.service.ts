@@ -1,5 +1,5 @@
 import "server-only";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { cache } from "react";
 import type { LoginInput } from "@/features/auth/auth.schema";
 import { AUTH_PATHS, type Role, type Session } from "@/features/auth/auth.types";
@@ -91,6 +91,9 @@ export const getSession = cache(async (): Promise<Session | null> => {
 
     return { userId: user.id, role: user.role, name: user.name, email: user.email };
   } catch (error) {
+    // Let Next.js control-flow signals (e.g. "prerender complete" for cookies()) pass through;
+    // swallowing them would break dynamic rendering of admin pages.
+    unstable_rethrow(error);
     logger.warn("auth.session_lookup_failed", { error });
     return null;
   }

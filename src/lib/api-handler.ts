@@ -49,6 +49,30 @@ export async function parseJsonBody<S extends z.ZodType>(
   return schema.parse(body);
 }
 
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+
+/**
+ * CSRF defence in depth (the session cookie is already sameSite=lax): a state-changing request
+ * that carries an Origin header must come from our own host.
+ */
+function assertSameOrigin(req: NextRequest): void {
+  if (SAFE_METHODS.has(req.method)) return;
+  const origin = req.headers.get("origin");
+  if (!origin) return; // non-browser clients (curl, server-to-server) send no Origin
+  let originHost: string;
+  try {
+    originHost = new URL(origin).host;
+  } catch {
+    throw new AppError("FORBIDDEN", undefined, { cause: "malformed Origin header" });
+  }
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? req.nextUrl.host;
+  if (originHost !== host) {
+    throw new AppError("FORBIDDEN", undefined, {
+      cause: `cross-origin request from ${originHost}`,
+    });
+  }
+}
+
 function toFailure(error: unknown, req: NextRequest): NextResponse<ApiFailure> {
   if (isAppError(error)) {
     if (error.status >= 500) {
@@ -73,7 +97,7 @@ function toFailure(error: unknown, req: NextRequest): NextResponse<ApiFailure> {
 }
 
 /**
- * Wraps every route handler: maps AppError → its status/code, ZodError → VALIDATION_ERROR with
+ * Wraps every route handler: rejects cross-origin writes, maps AppError → its status/code, ZodError → VALIDATION_ERROR with
  * fieldErrors, anything else → INTERNAL (logged, never leaked). Lets Next.js control-flow
  * errors (redirect, notFound) pass through.
  *
@@ -88,6 +112,7 @@ export function withApiHandler<Ctx>(
 ): (req: NextRequest, ctx: Ctx) => Promise<Response> {
   return async (req, ctx) => {
     try {
+      assertSameOrigin(req);
       return await handler(req, ctx);
     } catch (error) {
       unstable_rethrow(error);

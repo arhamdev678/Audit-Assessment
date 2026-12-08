@@ -14,7 +14,10 @@ const optionalSecret = z.preprocess(
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   DATABASE_URL: z.url(),
-  /** Optional: without a key PageSpeed still works on Google's small shared quota. */
+  /**
+   * Optional so the app can boot without it, but required in practice: Google's keyless
+   * quota can be 0 requests/day, which makes every audit fail with PAGESPEED_QUOTA.
+   */
   PAGESPEED_API_KEY: optionalSecret,
   /** Optional: without a key the AI step fails gracefully with AI_UNAVAILABLE. */
   ANTHROPIC_API_KEY: optionalSecret,

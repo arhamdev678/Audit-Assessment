@@ -1,4 +1,5 @@
 import "server-only";
+import { io } from "next/cache";
 import type { DashboardStats } from "@/features/analytics/analytics.types";
 import { countDashboardTotals } from "@/features/analytics/server/analytics.repository";
 import type { LeadStatus } from "@/features/leads/leads.types";
@@ -25,6 +26,7 @@ function zeroFillLeadStatuses(
 
 /** Counters and the latest leads for the admin dashboard. */
 export async function getDashboardStats(): Promise<DashboardStats> {
+  await io(); // "last 7 days" must be computed per request, not frozen into a prerendered shell
   const since = new Date(Date.now() - RECENT_WINDOW_DAYS * MS_PER_DAY);
   const [counts, recent] = await Promise.all([
     countDashboardTotals(since),

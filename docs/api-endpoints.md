@@ -10,6 +10,11 @@ All JSON responses use one envelope (`src/lib/api-types.ts`):
 Error codes, statuses and messages: `src/lib/errors.ts` (table in [CONVENTIONS.md §6](./CONVENTIONS.md)).
 PDF endpoints return `application/pdf` on success and the JSON envelope on error.
 Every route is wrapped in `withApiHandler` (`src/lib/api-handler.ts`).
+`withApiHandler` also rejects state-changing requests whose `Origin` header is not our own host (`FORBIDDEN`),
+as CSRF defence in depth on top of the `sameSite=lax` session cookie.
+
+Route durations (`maxDuration`): `POST /api/audits` 300 s (two Lighthouse runs in parallel),
+`POST /api/audits/[id]/recommendations` 120 s, PDF routes 60 s.
 
 ## Public
 
@@ -18,7 +23,7 @@ Every route is wrapped in `withApiHandler` (`src/lib/api-handler.ts`).
 | POST   | `/api/audits`                        | `createAuditSchema`: `{ url, contact? }`            | `CreateAuditResult` (201)              | `audit`    | SSRF guard → PageSpeed mobile + desktop in parallel → saved. Partial success = 201 with `status: "PARTIAL"`. Creates a lead when `contact` is given. |
 | GET    | `/api/audits/[id]`                   | —                                                   | `AuditView`                            | —          | 404 `NOT_FOUND` for unknown id.                                                           |
 | POST   | `/api/audits/[id]/recommendations`   | —                                                   | `AiView`                               | `aiRetry`  | Runs or retries the AI step. AI failure → 200 with `ai.status: "FAILED"` (scores untouched). |
-| GET    | `/api/audits/[id]/report`            | —                                                   | PDF file                               | —          | Branded audit report. `Content-Disposition: attachment`.                                  |
+| GET    | `/api/audits/[id]/report`            | —                                                   | PDF file                               | `report`   | Branded audit report. `Content-Disposition: attachment`.                                  |
 | POST   | `/api/leads`                         | `createLeadSchema`                                  | `CreateLeadResult` (201)               | `lead`     | "Request follow-up" on the results page. Requires `consent: true`.                        |
 
 ## Auth
