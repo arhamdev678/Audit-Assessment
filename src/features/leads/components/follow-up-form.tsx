@@ -22,10 +22,22 @@ type FollowUpFormProps = {
   isAlreadyRequested?: boolean;
 };
 
-type Values = { name: string; email: string; businessName: string; message: string; consent: boolean };
+type Values = {
+  name: string;
+  email: string;
+  businessName: string;
+  message: string;
+  consent: boolean;
+};
 type Errors = Partial<Record<string, string>>;
 
-const INITIAL_VALUES: Values = { name: "", email: "", businessName: "", message: "", consent: false };
+const INITIAL_VALUES: Values = {
+  name: "",
+  email: "",
+  businessName: "",
+  message: "",
+  consent: false,
+};
 const NEXT_STEPS = [
   "A specialist reviews your measured results and the AI suggestions.",
   "We email you a short, practical plan for the most important fixes.",
@@ -58,7 +70,9 @@ export function FollowUpForm({ auditId, isAlreadyRequested = false }: FollowUpFo
   }
 
   function focusFirstInvalid() {
-    requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
+    requestAnimationFrame(() =>
+      formRef.current?.querySelector<HTMLElement>("[aria-invalid='true']")?.focus(),
+    );
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -82,7 +96,10 @@ export function FollowUpForm({ auditId, isAlreadyRequested = false }: FollowUpFo
 
     setErrors({});
     setIsSubmitting(true);
-    const response = await apiRequest<CreateLeadResult>("/api/leads", { method: "POST", body: parsed.data });
+    const response = await apiRequest<CreateLeadResult>("/api/leads", {
+      method: "POST",
+      body: parsed.data,
+    });
     setIsSubmitting(false);
 
     if (response.ok) {
@@ -103,7 +120,12 @@ export function FollowUpForm({ auditId, isAlreadyRequested = false }: FollowUpFo
         <div role="status" className="flex items-start gap-3">
           <CircleCheck aria-hidden="true" className="mt-1 size-6 shrink-0 text-emerald-700" />
           <div>
-            <h2 id="follow-up-title" ref={successRef} tabIndex={-1} className="text-xl font-semibold text-slate-900">
+            <h2
+              id="follow-up-title"
+              ref={successRef}
+              tabIndex={-1}
+              className="text-xl font-semibold text-slate-900"
+            >
               Thanks, your follow-up request is in
             </h2>
             <p className="mt-1 text-sm text-slate-700">
@@ -141,20 +163,32 @@ export function FollowUpForm({ auditId, isAlreadyRequested = false }: FollowUpFo
           Want help with these fixes?
         </h2>
         <p className="mt-2 text-sm text-slate-600">
-          Ask for a free follow-up from {SITE.companyName}. A specialist will look at this audit and email you a
-          short plan. No sales calls unless you ask for one.
+          Ask for a free follow-up from {SITE.companyName}. A specialist will look at this audit and
+          email you a short plan. No sales calls unless you ask for one.
         </p>
         <p className="mt-4 text-xs leading-relaxed text-slate-600">
           {DATA_NOTICE.short}{" "}
-          <Link href="/privacy" className="font-medium text-brand-teal-dark underline underline-offset-2">
+          <Link
+            href="/privacy"
+            className="font-medium text-brand-teal-dark underline underline-offset-2"
+          >
             Privacy notice
           </Link>
         </p>
       </div>
 
-      <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-4" aria-busy={isSubmitting}>
+      <form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        noValidate
+        className="space-y-4"
+        aria-busy={isSubmitting}
+      >
         {banner ? (
-          <Alert variant={banner.code === "RATE_LIMITED" ? "warning" : "error"} title="We couldn't send your request">
+          <Alert
+            variant={banner.code === "RATE_LIMITED" ? "warning" : "error"}
+            title="We couldn't send your request"
+          >
             {banner.message} Your details are still here.
           </Alert>
         ) : null}
@@ -169,7 +203,12 @@ export function FollowUpForm({ auditId, isAlreadyRequested = false }: FollowUpFo
               />
             )}
           </Field>
-          <Field id="follow-up-business" label="Business name" isOptional error={errors.businessName}>
+          <Field
+            id="follow-up-business"
+            label="Business name"
+            isOptional
+            error={errors.businessName}
+          >
             {(control) => (
               <Input
                 {...control}

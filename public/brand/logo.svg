@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="40" viewBox="0 0 220 40" role="img" aria-label="NEXORA AI">
+  <g transform="translate(4 4)">
+    <rect width="32" height="32" rx="8" fill="#0F2A44"/>
+    <path d="M8.5 22.5V10.5l15 12V10.5" fill="none" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="23.5" cy="10.5" r="3.25" fill="#14857F" stroke="#0F2A44" stroke-width="1.5"/>
+  </g>
+  <text x="46" y="27" font-family="Geist, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="1.5" fill="#0F2A44">NEXORA</text>
+  <text x="138" y="27" font-family="Geist, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="1.5" fill="#0E6B66">AI</text>
+</svg>

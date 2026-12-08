@@ -5,8 +5,47 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/*
+ * Brand tokens. Contrast notes (WCAG 2.2, on white unless stated):
+ * - brand-teal (#14857F) is 4.48:1 → accents, icons, borders and focus rings only.
+ * - brand-teal-dark (#0E6B66) is 6.3:1 → teal text and primary button background (white text).
+ * - brand-teal-light (#7FD6CF) is for text on navy surfaces (8.9:1 on brand-navy).
+ */
+@theme {
+  --color-brand-navy: #0f2a44;
+  --color-brand-navy-light: #1b3d5f;
+  --color-brand-navy-dark: #0a1d30;
+  --color-brand-teal: #14857f;
+  --color-brand-teal-dark: #0e6b66;
+  --color-brand-teal-darker: #0b5652;
+  --color-brand-teal-light: #7fd6cf;
+  --color-brand-mist: #eaf4f4;
+  --color-brand-mist-dark: #d3e8e7;
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
-    @apply bg-white font-sans text-slate-900;
+    @apply bg-slate-50 font-sans text-slate-900;
+  }
+
+  /* One visible focus style for every interactive element (keyboard users only). */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-teal);
+    outline-offset: 2px;
+  }
+
+  /* Anchor targets are not hidden under the sticky public header. */
+  [id] {
+    scroll-margin-top: 5rem;
   }
 }
