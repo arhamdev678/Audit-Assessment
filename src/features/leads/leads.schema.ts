@@ -4,6 +4,9 @@ import { LeadStatus } from "@/generated/prisma/enums";
 
 export const leadStatusSchema = z.enum(LeadStatus);
 
+/** `[id]` route segment of /api/admin/leads/[id]. */
+export const leadIdSchema = z.string().trim().min(1).max(40);
+
 /** POST /api/leads — the public "Request follow-up" form on the results page. */
 export const createLeadSchema = z.object({
   auditId: z.string().min(1).max(40),

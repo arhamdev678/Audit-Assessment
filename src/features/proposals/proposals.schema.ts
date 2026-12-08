@@ -16,6 +16,14 @@ export const selectedFindingSchema = findingRefSchema.extend({
 });
 export const selectedFindingsSchema = z.array(selectedFindingSchema);
 
+/** `[id]` route segment of /api/admin/proposals/[id]. */
+export const proposalIdSchema = z.string().trim().min(1).max(40);
+
+/** GET /api/admin/proposals query string. */
+export const proposalListFiltersSchema = z.object({
+  leadId: z.string().trim().min(1).max(40).optional(),
+});
+
 /** POST /api/admin/proposals — create a draft from a lead and the findings the admin picked. */
 export const createProposalSchema = z.object({
   leadId: z.string().min(1).max(40),
@@ -53,3 +61,4 @@ export type SelectedFinding = z.infer<typeof selectedFindingSchema>;
 export type CreateProposalInput = z.infer<typeof createProposalSchema>;
 export type UpdateProposalInput = z.infer<typeof updateProposalSchema>;
 export type ProposalItemInput = z.infer<typeof proposalItemInputSchema>;
+export type ProposalListFilters = z.infer<typeof proposalListFiltersSchema>;
