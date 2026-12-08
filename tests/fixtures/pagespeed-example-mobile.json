@@ -1,0 +1,375 @@
+{
+  "captchaResult": "CAPTCHA_NOT_NEEDED",
+  "kind": "pagespeedonline#result",
+  "id": "https://example.com/",
+  "analysisUTCTimestamp": "2026-12-09T09:14:02.511Z",
+  "version": { "major": 12, "minor": 8 },
+  "lighthouseResult": {
+    "requestedUrl": "https://example.com/",
+    "finalUrl": "https://example.com/",
+    "mainDocumentUrl": "https://example.com/",
+    "finalDisplayedUrl": "https://example.com/",
+    "lighthouseVersion": "12.8.2",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36",
+    "fetchTime": "2026-12-09T09:13:51.204Z",
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36",
+      "benchmarkIndex": 1387,
+      "credits": { "axe-core": "4.11.0" }
+    },
+    "runWarnings": [],
+    "configSettings": {
+      "emulatedFormFactor": "mobile",
+      "formFactor": "mobile",
+      "locale": "en-US",
+      "onlyCategories": ["performance", "accessibility", "best-practices", "seo"],
+      "channel": "lr"
+    },
+    "audits": {
+      "first-contentful-paint": {
+        "id": "first-contentful-paint",
+        "title": "First Contentful Paint",
+        "description": "First Contentful Paint marks the time at which the first text or image is painted. [Learn more about the First Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/).",
+        "score": 0.62,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "2.7 s",
+        "numericValue": 2741.5,
+        "numericUnit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "id": "largest-contentful-paint",
+        "title": "Largest Contentful Paint",
+        "description": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)",
+        "score": 0.4,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "4.3 s",
+        "numericValue": 4321.2,
+        "numericUnit": "millisecond"
+      },
+      "total-blocking-time": {
+        "id": "total-blocking-time",
+        "title": "Total Blocking Time",
+        "description": "Sum of all time periods between FCP and Time to Interactive, when task length exceeded 50ms, expressed in milliseconds. [Learn more about the Total Blocking Time metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/).",
+        "score": 0.98,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "40 ms",
+        "numericValue": 40,
+        "numericUnit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "id": "cumulative-layout-shift",
+        "title": "Cumulative Layout Shift",
+        "description": "Cumulative Layout Shift measures the movement of visible elements within the viewport. [Learn more about the Cumulative Layout Shift metric](https://web.dev/articles/cls).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0",
+        "numericValue": 0,
+        "numericUnit": "unitless",
+        "details": {
+          "type": "debugdata",
+          "items": [
+            {
+              "cumulativeLayoutShiftMainFrame": 0,
+              "newEngineResult": { "cumulativeLayoutShift": 0 }
+            }
+          ]
+        }
+      },
+      "speed-index": {
+        "id": "speed-index",
+        "title": "Speed Index",
+        "description": "Speed Index shows how quickly the contents of a page are visibly populated. [Learn more about the Speed Index metric](https://developer.chrome.com/docs/lighthouse/performance/speed-index/).",
+        "score": 0.71,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "4.9 s",
+        "numericValue": 4870.3,
+        "numericUnit": "millisecond"
+      },
+      "render-blocking-insight": {
+        "id": "render-blocking-insight",
+        "title": "Render blocking requests",
+        "description": "Requests are blocking the page's initial render, which may delay LCP. [Deferring or inlining](https://web.dev/learn/performance/understanding-the-critical-path#render-blocking_resources) can move these network requests out of the critical path. Learn more about render-blocking requests.",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 1,200 ms",
+        "metricSavings": { "FCP": 1200, "LCP": 1200 },
+        "details": {
+          "type": "table",
+          "headings": [{ "key": "url", "valueType": "url", "label": "URL" }],
+          "items": [
+            { "url": "https://example.com/assets/site.css", "totalBytes": 18432, "wastedMs": 1200 }
+          ]
+        },
+        "guidanceLevel": 3
+      },
+      "unused-javascript": {
+        "id": "unused-javascript",
+        "title": "Reduce unused JavaScript",
+        "description": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. [Learn how to reduce unused JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/).",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 25 KiB",
+        "numericValue": 300,
+        "numericUnit": "millisecond",
+        "metricSavings": { "FCP": 0, "LCP": 300 },
+        "details": {
+          "type": "opportunity",
+          "overallSavingsMs": 300,
+          "overallSavingsBytes": 25600,
+          "items": [
+            {
+              "url": "https://example.com/assets/app.js",
+              "totalBytes": 61440,
+              "wastedBytes": 25600
+            }
+          ]
+        }
+      },
+      "cache-insight": {
+        "id": "cache-insight",
+        "title": "Use efficient cache lifetimes",
+        "description": "A long cache lifetime can speed up repeat visits to your page. [Learn more about caching](https://developer.chrome.com/docs/performance/insights/cache).",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 12 KiB",
+        "metricSavings": { "FCP": 0, "LCP": 0 },
+        "details": {
+          "type": "table",
+          "items": [{ "url": "https://example.com/assets/logo.png", "cacheLifetimeMs": 0 }]
+        }
+      },
+      "third-party-summary": {
+        "id": "third-party-summary",
+        "title": "Minimize third-party usage",
+        "description": "Third-party code can significantly impact load performance. [Learn more about third parties](https://developer.chrome.com/docs/lighthouse/performance/third-party-summary/).",
+        "score": null,
+        "scoreDisplayMode": "informative",
+        "displayValue": "Third-party code blocked the main thread for 0 ms",
+        "details": { "type": "table", "items": [] }
+      },
+      "uses-responsive-images": {
+        "id": "uses-responsive-images",
+        "title": "Properly size images",
+        "description": "Serve images that are appropriately-sized to save cellular data and improve load time. [Learn how to size images](https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images/).",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "screenshot-thumbnails": {
+        "id": "screenshot-thumbnails",
+        "title": "Screenshot Thumbnails",
+        "description": "This is what the load of your site looked like.",
+        "score": null,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "filmstrip",
+          "scale": 3000,
+          "items": [
+            {
+              "timing": 375,
+              "timestamp": 2149431213,
+              "data": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/"
+            }
+          ]
+        }
+      },
+      "final-screenshot": {
+        "id": "final-screenshot",
+        "title": "Final Screenshot",
+        "description": "The last screenshot captured of the pageload.",
+        "score": null,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "screenshot",
+          "timing": 2741,
+          "timestamp": 2151797213,
+          "data": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/"
+        }
+      },
+      "color-contrast": {
+        "id": "color-contrast",
+        "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+        "description": "Low-contrast text is difficult or impossible for many users to read. [Learn how to provide sufficient color contrast](https://dequeuniversity.com/rules/axe/4.11/color-contrast).",
+        "score": 0,
+        "scoreDisplayMode": "binary",
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "node": {
+                "type": "node",
+                "selector": "body > div > p > a",
+                "snippet": "<a href=\"https://iana.org/domains/example\">"
+              }
+            }
+          ]
+        }
+      },
+      "link-name": {
+        "id": "link-name",
+        "title": "Links have a discernible name",
+        "description": "Link text that is discernible, unique, and focusable improves the navigation experience. [Learn how to make links accessible](https://dequeuniversity.com/rules/axe/4.11/link-name).",
+        "score": 1,
+        "scoreDisplayMode": "binary"
+      },
+      "html-has-lang": {
+        "id": "html-has-lang",
+        "title": "`<html>` element has a `[lang]` attribute",
+        "description": "If a page doesn't specify a `lang` attribute, a screen reader assumes the default language. [Learn more about the `lang` attribute](https://dequeuniversity.com/rules/axe/4.11/html-has-lang).",
+        "score": 1,
+        "scoreDisplayMode": "binary"
+      },
+      "image-alt": {
+        "id": "image-alt",
+        "title": "Image elements have `[alt]` attributes",
+        "description": "Informative elements should aim for short, descriptive alternate text. [Learn more about the `alt` attribute](https://dequeuniversity.com/rules/axe/4.11/image-alt).",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "heading-order": {
+        "id": "heading-order",
+        "title": "Heading elements are not in a sequentially-descending order",
+        "description": "Properly ordered headings that do not skip levels convey the semantic structure of the page. [Learn more about heading order](https://dequeuniversity.com/rules/axe/4.11/heading-order).",
+        "score": 0,
+        "scoreDisplayMode": "binary"
+      },
+      "errors-in-console": {
+        "id": "errors-in-console",
+        "title": "Browser errors were logged to the console",
+        "description": "Errors logged to the console indicate unresolved problems. [Learn more about this errors in console diagnostic audit](https://developer.chrome.com/docs/lighthouse/best-practices/errors-in-console/)",
+        "score": 0,
+        "scoreDisplayMode": "binary",
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "source": "network",
+              "description": "Failed to load resource: the server responded with a status of 404 ()"
+            }
+          ]
+        }
+      },
+      "is-on-https": {
+        "id": "is-on-https",
+        "title": "Uses HTTPS",
+        "description": "All sites should be protected with HTTPS. [Learn more about HTTPS](https://developer.chrome.com/docs/lighthouse/pwa/is-on-https/).",
+        "score": 1,
+        "scoreDisplayMode": "binary"
+      },
+      "inspector-issues": {
+        "id": "inspector-issues",
+        "title": "No issues in the `Issues` panel in Chrome Devtools",
+        "description": "Issues logged to the `Issues` panel in Chrome Devtools indicate unresolved problems.",
+        "score": 1,
+        "scoreDisplayMode": "binary"
+      },
+      "meta-description": {
+        "id": "meta-description",
+        "title": "Document does not have a meta description",
+        "description": "Meta descriptions may be included in search results to concisely summarize page content. [Learn more about the meta description](https://developer.chrome.com/docs/lighthouse/seo/meta-description/).",
+        "score": 0,
+        "scoreDisplayMode": "binary"
+      },
+      "is-crawlable": {
+        "id": "is-crawlable",
+        "title": "Page isn't blocked from indexing",
+        "description": "Search engines are unable to include your pages in search results if they don't have permission to crawl them. [Learn more about crawler directives](https://developer.chrome.com/docs/lighthouse/seo/is-crawlable/).",
+        "score": 1,
+        "scoreDisplayMode": "binary"
+      },
+      "robots-txt": {
+        "id": "robots-txt",
+        "title": "robots.txt is valid",
+        "description": "If your robots.txt file is malformed, crawlers may not be able to understand how you want your website to be crawled or indexed. [Learn more about robots.txt](https://developer.chrome.com/docs/lighthouse/seo/invalid-robots-txt/).",
+        "score": null,
+        "scoreDisplayMode": "error",
+        "errorMessage": "Lighthouse was unable to download a robots.txt file"
+      },
+      "structured-data": {
+        "id": "structured-data",
+        "title": "Structured data is valid",
+        "description": "Run the [Structured Data Testing Tool](https://search.google.com/structured-data/testing-tool/) and the [Structured Data Linter](http://linter.structured-data.org/) to validate structured data.",
+        "score": null,
+        "scoreDisplayMode": "manual"
+      }
+    },
+    "categories": {
+      "performance": {
+        "id": "performance",
+        "title": "Performance",
+        "score": 0.58,
+        "supportedModes": ["navigation", "timespan", "snapshot"],
+        "auditRefs": [
+          { "id": "first-contentful-paint", "weight": 10, "group": "metrics", "acronym": "FCP" },
+          { "id": "largest-contentful-paint", "weight": 25, "group": "metrics", "acronym": "LCP" },
+          { "id": "total-blocking-time", "weight": 30, "group": "metrics", "acronym": "TBT" },
+          { "id": "cumulative-layout-shift", "weight": 25, "group": "metrics", "acronym": "CLS" },
+          { "id": "speed-index", "weight": 10, "group": "metrics", "acronym": "SI" },
+          { "id": "render-blocking-insight", "weight": 0, "group": "insights" },
+          { "id": "cache-insight", "weight": 0, "group": "insights" },
+          { "id": "unused-javascript", "weight": 0, "group": "diagnostics" },
+          { "id": "third-party-summary", "weight": 0, "group": "diagnostics" },
+          { "id": "uses-responsive-images", "weight": 0, "group": "diagnostics" },
+          { "id": "screenshot-thumbnails", "weight": 0, "group": "hidden" },
+          { "id": "final-screenshot", "weight": 0, "group": "hidden" }
+        ]
+      },
+      "accessibility": {
+        "id": "accessibility",
+        "title": "Accessibility",
+        "score": 0.88,
+        "auditRefs": [
+          { "id": "color-contrast", "weight": 7, "group": "a11y-color-contrast" },
+          { "id": "link-name", "weight": 7, "group": "a11y-names-labels" },
+          { "id": "html-has-lang", "weight": 7, "group": "a11y-language" },
+          { "id": "image-alt", "weight": 10, "group": "a11y-names-labels" },
+          { "id": "heading-order", "weight": 3, "group": "a11y-navigation" }
+        ]
+      },
+      "best-practices": {
+        "id": "best-practices",
+        "title": "Best Practices",
+        "score": 0.96,
+        "auditRefs": [
+          { "id": "errors-in-console", "weight": 1, "group": "best-practices-general" },
+          { "id": "is-on-https", "weight": 5, "group": "best-practices-trust-safety" },
+          { "id": "inspector-issues", "weight": 1, "group": "best-practices-general" }
+        ]
+      },
+      "seo": {
+        "id": "seo",
+        "title": "SEO",
+        "score": 0.9,
+        "auditRefs": [
+          { "id": "meta-description", "weight": 1, "group": "seo-content" },
+          { "id": "is-crawlable", "weight": 4.043, "group": "seo-crawl" },
+          { "id": "robots-txt", "weight": 1, "group": "seo-crawl" },
+          { "id": "structured-data", "weight": 0, "group": "seo-mobile" }
+        ]
+      }
+    },
+    "categoryGroups": {
+      "metrics": { "title": "Metrics" },
+      "insights": { "title": "Insights" },
+      "diagnostics": { "title": "Diagnostics" },
+      "hidden": { "title": "" }
+    },
+    "fullPageScreenshot": {
+      "screenshot": {
+        "data": "data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAwA0JaQAA3AA/vuUAAA=",
+        "width": 412,
+        "height": 823
+      },
+      "nodes": {}
+    },
+    "timing": { "total": 11205.4 },
+    "i18n": {
+      "rendererFormattedStrings": { "varianceDisclaimer": "Values are estimated and may vary." },
+      "icuMessagePaths": {}
+    },
+    "stackPacks": [],
+    "entities": [
+      { "name": "example.com", "isFirstParty": true, "origins": ["https://example.com"] }
+    ]
+  }
+}
