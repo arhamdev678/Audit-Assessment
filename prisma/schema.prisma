@@ -1,6 +1,7 @@
 // Prisma schema for NEXORA AI.
 // Docs: https://pris.ly/d/prisma-schema
 // Connection URL lives in prisma.config.ts (Prisma 7+); the runtime client uses @prisma/adapter-pg.
+// Human-readable overview + ER diagram: docs/database.md
 
 generator client {
   provider = "prisma-client"
@@ -11,4 +12,261 @@ datasource db {
   provider = "postgresql"
 }
 
-// Models are added in a later step.
+// ─────────────────────────────────────────────────────────────
+// Enums
+// ─────────────────────────────────────────────────────────────
+
+/// ADMIN: everything, incl. assigning leads and managing users. MEMBER: work on leads and proposals.
+enum Role {
+  ADMIN
+  MEMBER
+}
+
+/// Overall audit outcome, derived from its device results once they finish.
+enum AuditStatus {
+  PENDING // PageSpeed still running
+  COMPLETED // every device succeeded
+  PARTIAL // at least one device succeeded, at least one failed
+  FAILED // no device succeeded
+}
+
+/// Status of one step (a device run or the AI step). Lets us keep partial results.
+enum StepStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+/// PageSpeed Insights "strategy".
+enum Device {
+  MOBILE
+  DESKTOP
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  PROPOSAL_SENT
+  WON
+  CLOSED
+}
+
+enum ProposalStatus {
+  DRAFT
+  SENT
+}
+
+// ─────────────────────────────────────────────────────────────
+// Team
+// ─────────────────────────────────────────────────────────────
+
+model User {
+  id                  String    @id @default(cuid())
+  email               String    @unique @db.VarChar(254)
+  name                String    @db.VarChar(120)
+  passwordHash        String
+  role                Role      @default(MEMBER)
+  /// Deactivate instead of deleting, so notes and proposals keep their author.
+  isActive            Boolean   @default(true)
+  /// Brute-force protection: reset on successful login.
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
+  lastLoginAt         DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  assignedLeads    Lead[]     @relation("LeadAssignee")
+  notes            LeadNote[]
+  createdProposals Proposal[]
+
+  @@map("users")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Audits (measured data only — never invented)
+// ─────────────────────────────────────────────────────────────
+
+model Audit {
+  /// cuid, so public result URLs (/audit/[id]) cannot be guessed.
+  id            String      @id @default(cuid())
+  /// Normalised URL that passed the SSRF guard, e.g. https://example.com/
+  url           String      @db.VarChar(2048)
+  hostname      String      @db.VarChar(253)
+  status        AuditStatus @default(PENDING)
+  /// Lighthouse version reported by PageSpeed, for source attribution in the report.
+  sourceVersion String?     @db.VarChar(32)
+  /// HMAC of the requester IP (never the raw IP), used only for rate limiting.
+  requesterHash String?     @db.VarChar(64)
+
+  // AI step (kept separate so a failure never touches the measured results)
+  aiStatus          StepStatus @default(PENDING)
+  aiErrorCode       String?    @db.VarChar(40)
+  /// Plain-language summary written by the LLM. Always shown with an "AI-generated" label.
+  aiSummary         String?
+  /// Recommendation[] (priority, title, reason, businessBenefit, findingIds). Read back through Zod.
+  aiRecommendations Json?
+  aiModel           String?    @db.VarChar(64)
+  aiGeneratedAt     DateTime?
+
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  results   AuditResult[]
+  leads     Lead[]
+  proposals Proposal[]
+
+  @@index([createdAt])
+  @@index([hostname])
+  @@index([status])
+  @@index([requesterHash, createdAt])
+  @@map("audits")
+}
+
+/// One PageSpeed run for one device. Scores are 0–100; null means "not available", never 0.
+model AuditResult {
+  id        String     @id @default(cuid())
+  auditId   String
+  audit     Audit      @relation(fields: [auditId], references: [id], onDelete: Cascade)
+  device    Device
+  status    StepStatus @default(PENDING)
+  /// Error code from docs/CONVENTIONS.md (e.g. SITE_UNREACHABLE) when status = FAILED.
+  errorCode String?    @db.VarChar(40)
+
+  // Category scores (only categories PageSpeed actually returned)
+  performanceScore   Int?
+  accessibilityScore Int?
+  bestPracticesScore Int?
+  seoScore           Int?
+
+  // Core lab metrics, typed so we can display and compare them
+  firstContentfulPaintMs   Int?
+  largestContentfulPaintMs Int?
+  totalBlockingTimeMs      Int?
+  speedIndexMs             Int?
+  cumulativeLayoutShift    Float?
+
+  /// Finding[] normalised from Lighthouse audits (id, category, title, description, severity, displayValue).
+  findings  Json?
+  /// Trimmed raw PageSpeed payload (categories + audits) kept as evidence. Read back through Zod.
+  raw       Json?
+  fetchedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([auditId, device])
+  @@index([auditId])
+  @@map("audit_results")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Leads (only the personal data needed for follow-up)
+// ─────────────────────────────────────────────────────────────
+
+model Lead {
+  id              String     @id @default(cuid())
+  name            String?    @db.VarChar(120)
+  email           String     @db.VarChar(254)
+  businessName    String?    @db.VarChar(160)
+  message         String?    @db.VarChar(2000)
+  /// When the visitor agreed to be contacted about their audit (shown in the privacy notice).
+  consentAt       DateTime
+  status          LeadStatus @default(NEW)
+  statusChangedAt DateTime   @default(now())
+
+  auditId      String?
+  audit        Audit?  @relation(fields: [auditId], references: [id], onDelete: SetNull)
+  assignedToId String?
+  assignedTo   User?   @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  notes     LeadNote[]
+  proposals Proposal[]
+
+  @@index([status])
+  @@index([auditId])
+  @@index([assignedToId])
+  @@index([createdAt])
+  @@index([email])
+  @@map("leads")
+}
+
+model LeadNote {
+  id       String  @id @default(cuid())
+  leadId   String
+  lead     Lead    @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  /// Null only if the author account was removed; UI shows "Former team member".
+  authorId String?
+  author   User?   @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  body     String  @db.VarChar(5000)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([leadId, createdAt])
+  @@index([authorId])
+  @@map("lead_notes")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Proposals (prices and timelines are ESTIMATES, never commitments)
+// ─────────────────────────────────────────────────────────────
+
+model Proposal {
+  id     String         @id @default(cuid())
+  status ProposalStatus @default(DRAFT)
+  title  String         @db.VarChar(200)
+
+  /// Keep history: a lead with proposals cannot be hard-deleted.
+  leadId      String
+  lead        Lead    @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  auditId     String?
+  audit       Audit?  @relation(fields: [auditId], references: [id], onDelete: SetNull)
+  createdById String?
+  createdBy   User?   @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  summary          String?   @db.VarChar(5000)
+  objectives       String[]
+  /// Snapshot of the findings the admin selected (id, title, severity, device), so the PDF stays
+  /// correct even if the audit is deleted later.
+  selectedFindings Json      @default("[]")
+  /// Free text estimate shown on the PDF, e.g. "4–6 weeks".
+  timelineEstimate String?   @db.VarChar(120)
+  /// ISO 4217 code. Item prices are stored in minor units (cents).
+  currency         String    @default("USD") @db.Char(3)
+  assumptions      String?   @db.VarChar(5000)
+  validUntil       DateTime?
+  sentAt           DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  items ProposalItem[]
+
+  @@index([leadId])
+  @@index([auditId])
+  @@index([createdById])
+  @@index([status])
+  @@map("proposals")
+}
+
+/// One proposed service line. Total budget = sum of priceCents (computed, not stored).
+model ProposalItem {
+  id             String   @id @default(cuid())
+  proposalId     String
+  proposal       Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  position       Int
+  service        String   @db.VarChar(200)
+  description    String?  @db.VarChar(2000)
+  deliverables   String[]
+  estimatedWeeks Int?
+  priceCents     Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([proposalId, position])
+  @@map("proposal_items")
+}
