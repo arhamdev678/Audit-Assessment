@@ -64,53 +64,55 @@ export function AuditReport({ audit, actions, aiSection, followUp }: AuditReport
   }));
 
   return (
-    <div className="space-y-10">
-      <header className="space-y-5">
-        <div className="flex flex-wrap items-center gap-3">
-          <AuditStatusBadge status={audit.status} />
-          <span className="text-sm text-slate-600">
-            Audited <time dateTime={audit.createdAt}>{formatDateTime(audit.createdAt)}</time>
-          </span>
-        </div>
-        <div>
-          <p className="text-sm font-semibold tracking-wider text-brand-gold-dark uppercase">
-            Website audit
-          </p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight break-words text-slate-900 sm:text-4xl">
-            {audit.hostname}
-          </h1>
-          {isHttpUrl(audit.url) ? (
+    <div className="space-y-6">
+      <header className="rounded-2xl border border-brand-ivory-dark bg-white p-5 shadow-sm sm:p-6">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <AuditStatusBadge status={audit.status} />
+              <span className="text-sm text-slate-600">
+                Audited <time dateTime={audit.createdAt}>{formatDateTime(audit.createdAt)}</time>
+              </span>
+            </div>
+            <p className="mt-4 text-xs font-semibold tracking-[0.2em] text-brand-gold-dark uppercase">
+              Website audit
+            </p>
+            <h1 className="mt-1 text-3xl font-semibold break-words text-brand-navy sm:text-4xl">
+              {audit.hostname}
+            </h1>
+            {isHttpUrl(audit.url) ? (
+              <a
+                href={audit.url}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="mt-1 inline-flex max-w-full items-center gap-1.5 text-sm break-all text-brand-gold-dark underline underline-offset-2"
+              >
+                {audit.url}
+                <ExternalLink aria-hidden="true" className="size-3.5 shrink-0" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            ) : (
+              <p className="mt-1 text-sm break-all text-slate-600">{audit.url}</p>
+            )}
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2 md:justify-end">
+            {actions}
             <a
-              href={audit.url}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              className="mt-2 inline-flex max-w-full items-center gap-1.5 text-sm break-all text-brand-gold-dark underline underline-offset-2"
+              href="#follow-up"
+              className="inline-flex min-h-10 items-center rounded-lg border border-brand-ivory-dark px-4 text-sm font-medium text-brand-gold-dark hover:bg-brand-ivory"
             >
-              {audit.url}
-              <ExternalLink aria-hidden="true" className="size-3.5 shrink-0" />
-              <span className="sr-only">(opens in a new tab)</span>
+              Get expert help with the fixes
             </a>
-          ) : (
-            <p className="mt-2 text-sm break-all text-slate-600">{audit.url}</p>
-          )}
+          </div>
         </div>
-        <div className="flex flex-wrap items-start gap-3">
-          {actions}
-          <a
-            href="#follow-up"
-            className="inline-flex min-h-10 items-center rounded-lg px-4 text-sm font-medium text-brand-gold-dark hover:bg-brand-ivory"
-          >
-            Get expert help with the fixes
-          </a>
-        </div>
-        <StatusNotice audit={audit} />
       </header>
+      <StatusNotice audit={audit} />
 
       <section
         aria-labelledby="measured-results"
-        className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-6"
+        className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
       >
-        <div className="mb-5">
+        <div className="mb-4">
           <h2 id="measured-results" className="text-xl font-semibold text-slate-900">
             Measured results
           </h2>

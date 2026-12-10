@@ -14,7 +14,7 @@ export function DeviceResultPanel({ result }: { result: DeviceResultView }) {
   const isPending = result.status === "PENDING";
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {isFailed ? (
         <Alert variant="warning" title={`${deviceLabel} results are not available`}>
           {failureReason(result)} Scores below show &ldquo;Not available&rdquo; instead of a guess.

@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Your website audit — NEXORA AI" };
 
 export default function AuditPage({ params, searchParams }: PageProps<"/audit/[id]">) {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <Suspense fallback={<AuditResultsSkeleton />}>
         <AuditResults params={params} searchParams={searchParams} />
       </Suspense>
