@@ -35,7 +35,7 @@ export function LeadsTable({ leads, caption = "Leads" }: LeadsTableProps) {
             <Td>
               <Link
                 href={`/admin/leads/${lead.id}`}
-                className="font-medium text-slate-900 underline-offset-2 hover:text-brand-teal-dark hover:underline"
+                className="font-medium text-slate-900 underline-offset-2 hover:text-brand-gold-dark hover:underline"
               >
                 {lead.name ?? lead.email}
               </Link>
@@ -51,7 +51,7 @@ export function LeadsTable({ leads, caption = "Leads" }: LeadsTableProps) {
               {lead.auditId && lead.auditUrl ? (
                 <Link
                   href={`/audit/${lead.auditId}`}
-                  className="text-brand-teal-dark underline underline-offset-2"
+                  className="text-brand-gold-dark underline underline-offset-2"
                   title={lead.auditUrl}
                 >
                   {hostnameOf(lead.auditUrl)}

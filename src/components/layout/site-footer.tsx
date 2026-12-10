@@ -4,7 +4,7 @@ import { ATTRIBUTION, SITE } from "@/config/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-brand-navy-light bg-brand-navy text-slate-300">
+    <footer className="relative border-t border-brand-gold-bright/40 bg-brand-navy-dark text-slate-300">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.5fr_1fr]">
         <div className="space-y-3">
           <Logo tone="light" />
@@ -16,22 +16,25 @@ export function SiteFooter() {
         <nav aria-label="Footer" className="md:justify-self-end">
           <ul className="space-y-2 text-sm">
             <li>
-              <Link href="/#audit" className="hover:text-white hover:underline">
+              <Link href="/#audit" className="transition-colors hover:text-brand-gold-light">
                 Run a free audit
               </Link>
             </li>
             <li>
-              <Link href="/privacy" className="hover:text-white hover:underline">
+              <Link href="/privacy" className="transition-colors hover:text-brand-gold-light">
                 Privacy notice
               </Link>
             </li>
             <li>
-              <a href={`mailto:${SITE.contactEmail}`} className="hover:text-white hover:underline">
+              <a
+                href={`mailto:${SITE.contactEmail}`}
+                className="transition-colors hover:text-brand-gold-light"
+              >
                 Contact: {SITE.contactEmail}
               </a>
             </li>
             <li>
-              <Link href="/admin/login" className="hover:text-white hover:underline">
+              <Link href="/admin/login" className="transition-colors hover:text-brand-gold-light">
                 Team sign in
               </Link>
             </li>

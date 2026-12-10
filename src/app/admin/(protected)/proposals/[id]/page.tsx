@@ -28,7 +28,7 @@ async function ProposalData({ params }: Pick<PageProps<"/admin/proposals/[id]">,
         eyebrow={
           <Link
             href="/admin/proposals"
-            className="inline-flex items-center gap-1 font-medium text-brand-teal-dark hover:underline"
+            className="inline-flex items-center gap-1 font-medium text-brand-gold-dark hover:underline"
           >
             <ArrowLeft aria-hidden="true" className="size-4" />
             All proposals

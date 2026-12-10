@@ -132,7 +132,7 @@ export function CreateProposalPanel({ leadId, results }: CreateProposalPanelProp
                                 checked={isChecked}
                                 disabled={!isChecked && isAtLimit}
                                 onChange={(event) => toggle(ref, event.target.checked)}
-                                className="mt-0.5 size-4 shrink-0 accent-brand-teal-dark"
+                                className="mt-0.5 size-4 shrink-0 accent-brand-gold-dark"
                               />
                               <label htmlFor={inputId} className="text-sm text-slate-800">
                                 {finding.title}

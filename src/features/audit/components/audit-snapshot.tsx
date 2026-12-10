@@ -50,7 +50,7 @@ export function AuditSnapshot({ audit }: { audit: AuditView | null }) {
           <Link
             href={`/audit/${audit.id}`}
             target="_blank"
-            className="inline-flex items-center gap-1 text-sm font-medium text-brand-teal-dark underline underline-offset-2"
+            className="inline-flex items-center gap-1 text-sm font-medium text-brand-gold-dark underline underline-offset-2"
           >
             Public report
             <ExternalLink aria-hidden="true" className="size-3.5" />

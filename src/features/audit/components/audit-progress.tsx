@@ -29,7 +29,7 @@ export function AuditProgress({ elapsedMs }: AuditProgressProps) {
   const elapsedSeconds = Math.floor(elapsedMs / 1000);
 
   return (
-    <div className="rounded-xl border border-brand-mist-dark bg-brand-mist/60 p-4">
+    <div className="rounded-xl border border-brand-ivory-dark bg-brand-ivory/60 p-4">
       <p aria-live="polite" className="sr-only">
         {activeLabel}
       </p>
@@ -52,9 +52,9 @@ export function AuditProgress({ elapsedMs }: AuditProgressProps) {
             >
               <span aria-hidden="true" className="flex size-5 items-center justify-center">
                 {isDone ? (
-                  <Check className="size-4 text-brand-teal-dark" />
+                  <Check className="size-4 text-brand-gold-dark" />
                 ) : isActive ? (
-                  <Spinner className="size-4 text-brand-teal-dark" />
+                  <Spinner className="size-4 text-brand-gold-dark" />
                 ) : (
                   <Circle className="size-3 text-slate-400" />
                 )}

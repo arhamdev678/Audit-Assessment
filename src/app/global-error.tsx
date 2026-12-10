@@ -21,7 +21,7 @@ export default function GlobalError({ retry }: GlobalErrorProps) {
           <button
             type="button"
             onClick={retry}
-            className="mt-6 inline-flex min-h-10 items-center rounded-lg bg-brand-teal-dark px-4 text-sm font-medium text-white hover:bg-brand-teal-darker"
+            className="mt-6 inline-flex min-h-10 items-center rounded-lg bg-brand-gold-bright px-4 text-sm font-semibold text-brand-navy-dark hover:bg-brand-gold-light"
           >
             Try again
           </button>

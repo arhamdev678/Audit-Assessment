@@ -37,7 +37,7 @@ function ReportFooter({ note }: { note?: string }) {
   );
 }
 
-/** Shared branded A4 layout: navy/teal header, attribution footer with page numbers on every page. */
+/** Shared branded A4 layout: navy/gold header, attribution footer with page numbers on every page. */
 export function ReportDocument({ title, footerNote, children }: ReportDocumentProps) {
   return (
     <Document

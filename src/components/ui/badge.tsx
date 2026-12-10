@@ -7,7 +7,7 @@ const TONE_CLASSES = {
   success: "bg-emerald-50 text-emerald-800 ring-emerald-200",
   warning: "bg-amber-50 text-amber-800 ring-amber-200",
   danger: "bg-red-50 text-red-800 ring-red-200",
-  brand: "bg-brand-mist text-brand-teal-darker ring-brand-mist-dark",
+  brand: "bg-brand-ivory text-brand-gold-darker ring-brand-ivory-dark",
   navy: "bg-brand-navy text-white ring-brand-navy",
 } as const;
 

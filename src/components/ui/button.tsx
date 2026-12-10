@@ -3,11 +3,12 @@ import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 
 const VARIANT_CLASSES = {
-  primary: "bg-brand-teal-dark text-white shadow-sm hover:bg-brand-teal-darker",
-  secondary: "border border-slate-300 bg-white text-slate-900 shadow-sm hover:bg-slate-50",
+  primary:
+    "bg-linear-to-b from-brand-gold-light to-brand-gold-bright text-brand-navy-dark font-semibold shadow-sm ring-1 ring-brand-gold/40 ring-inset hover:from-brand-gold-bright hover:to-brand-gold-bright",
+  secondary: "border border-slate-300 bg-white text-slate-900 shadow-sm hover:bg-brand-ivory",
   ghost: "text-slate-700 hover:bg-slate-100 hover:text-slate-900",
   danger: "bg-red-700 text-white shadow-sm hover:bg-red-800",
-  inverse: "bg-white text-brand-navy shadow-sm hover:bg-brand-mist",
+  inverse: "bg-white text-brand-navy shadow-sm hover:bg-brand-ivory",
 } as const;
 
 const SIZE_CLASSES = {

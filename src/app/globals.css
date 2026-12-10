@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
   --font-mono: var(--font-geist-mono);
 }
 
 /*
- * Brand tokens. Contrast notes (WCAG 2.2, on white unless stated):
- * - brand-teal (#14857F) is 4.48:1 → accents, icons, borders and focus rings only.
- * - brand-teal-dark (#0E6B66) is 6.3:1 → teal text and primary button background (white text).
- * - brand-teal-light (#7FD6CF) is for text on navy surfaces (8.9:1 on brand-navy).
+ * Brand tokens: royal midnight navy, antique gold, warm ivory.
+ * Contrast notes (WCAG 2.2, on white unless stated):
+ * - brand-gold (#A07B2C) is 3.9:1 (3.5:1 on ivory) → icons, borders, accents and focus rings only.
+ * - brand-gold-dark (#7D5E1C) is 6.0:1 (5.4:1 on ivory) → gold text on light surfaces.
+ * - brand-gold-darker (#634A14) is 8.3:1 → hover state of gold text.
+ * - brand-gold-bright (#C9A44C) is a surface: navy text on it is 7.2:1 (primary buttons).
+ * - brand-gold-light (#E2C77E) is for text on navy surfaces (10.2:1 on brand-navy).
  */
 @theme {
-  --color-brand-navy: #0f2a44;
-  --color-brand-navy-light: #1b3d5f;
-  --color-brand-navy-dark: #0a1d30;
-  --color-brand-teal: #14857f;
-  --color-brand-teal-dark: #0e6b66;
-  --color-brand-teal-darker: #0b5652;
-  --color-brand-teal-light: #7fd6cf;
-  --color-brand-mist: #eaf4f4;
-  --color-brand-mist-dark: #d3e8e7;
+  --color-brand-navy: #0e1b3d;
+  --color-brand-navy-light: #1c2c5a;
+  --color-brand-navy-dark: #08112a;
+  --color-brand-gold: #a07b2c;
+  --color-brand-gold-dark: #7d5e1c;
+  --color-brand-gold-darker: #634a14;
+  --color-brand-gold-bright: #c9a44c;
+  --color-brand-gold-light: #e2c77e;
+  --color-brand-ivory: #f7f2e6;
+  --color-brand-ivory-dark: #e8dcc0;
+  --color-brand-cream: #fbf9f4;
 }
 
 @layer base {
@@ -35,12 +41,19 @@
   }
 
   body {
-    @apply bg-slate-50 font-sans text-slate-900;
+    @apply bg-brand-cream font-sans text-slate-900;
+  }
+
+  /* Royal serif for page and section titles; body text stays in the sans for readability. */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
   }
 
   /* One visible focus style for every interactive element (keyboard users only). */
   :focus-visible {
-    outline: 2px solid var(--color-brand-teal);
+    outline: 2px solid var(--color-brand-gold);
     outline-offset: 2px;
   }
 

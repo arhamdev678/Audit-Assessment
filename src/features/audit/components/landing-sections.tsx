@@ -78,10 +78,15 @@ function SectionHeading({
 }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <p className="text-sm font-semibold tracking-wider text-brand-teal-dark uppercase">
+      <p className="flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] text-brand-gold-dark uppercase">
+        <span aria-hidden="true" className="h-px w-8 bg-brand-gold/60" />
         {eyebrow}
+        <span aria-hidden="true" className="h-px w-8 bg-brand-gold/60" />
       </p>
-      <h2 id={id} className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+      <h2
+        id={id}
+        className="mt-3 text-3xl font-semibold text-brand-navy sm:text-[2.6rem] sm:leading-tight"
+      >
         {title}
       </h2>
       {intro ? <p className="mt-4 text-base text-slate-600">{intro}</p> : null}
@@ -98,23 +103,32 @@ export function LandingHero({ form }: { form: ReactNode }) {
       {/* Decorative grid + glow, CSS only. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.05)_1px,transparent_1px)] bg-[size:48px_48px]"
+        className="absolute inset-0 bg-[linear-gradient(to_right,rgb(201_164_76/0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgb(201_164_76/0.07)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)] bg-[size:56px_56px]"
       />
       <div
         aria-hidden="true"
-        className="absolute -top-40 -right-40 size-[32rem] rounded-full bg-brand-teal/25 blur-3xl"
+        className="absolute -top-40 -right-40 size-[32rem] rounded-full bg-brand-gold-bright/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-48 -left-32 size-[28rem] rounded-full bg-brand-navy-light/70 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-brand-gold-bright/60 to-transparent"
       />
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-brand-teal-light ring-1 ring-white/15">
+          <p className="inline-flex items-center gap-2 rounded-full bg-brand-gold-bright/10 px-3.5 py-1 text-xs font-medium tracking-wide text-brand-gold-light ring-1 ring-brand-gold-bright/30">
             <Sparkles aria-hidden="true" className="size-3.5" />
             {SITE.tagline}
           </p>
           <h1
             id="hero-title"
-            className="mt-5 text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
+            className="mt-6 text-4xl leading-[1.1] font-semibold text-balance sm:text-[3.4rem]"
           >
-            Find out what is holding your website back, and how to fix it.
+            Find out what is holding your website back,{" "}
+            <span className="text-brand-gold-light italic">and how to fix it.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-slate-300">
             NEXORA AI tests your site with Google PageSpeed Insights, then explains the results in
@@ -123,7 +137,7 @@ export function LandingHero({ form }: { form: ReactNode }) {
           <ul className="mt-8 grid gap-3 text-sm text-slate-200 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             {HERO_POINTS.map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-2">
-                <Icon aria-hidden="true" className="size-5 shrink-0 text-brand-teal-light" />
+                <Icon aria-hidden="true" className="size-5 shrink-0 text-brand-gold-light" />
                 {text}
               </li>
             ))}
@@ -151,18 +165,18 @@ export function HowItWorks() {
           {STEPS.map(({ title, text, icon: Icon }, index) => (
             <li
               key={title}
-              className="relative rounded-2xl border border-slate-200 bg-slate-50 p-6"
+              className="relative rounded-2xl border border-brand-ivory-dark bg-brand-cream p-7 transition-shadow hover:shadow-md"
             >
               <div className="flex items-center gap-3">
                 <span
                   aria-hidden="true"
-                  className="flex size-10 items-center justify-center rounded-full bg-brand-navy text-sm font-semibold text-white"
+                  className="flex size-11 items-center justify-center rounded-full bg-brand-navy font-display text-lg font-semibold text-brand-gold-light ring-2 ring-brand-gold-bright/40 ring-offset-2 ring-offset-brand-cream"
                 >
                   {index + 1}
                 </span>
-                <Icon aria-hidden="true" className="size-6 text-brand-teal" />
+                <Icon aria-hidden="true" className="size-6 text-brand-gold" />
               </div>
-              <h3 className="mt-5 text-lg font-semibold text-slate-900">
+              <h3 className="mt-5 font-display text-xl font-semibold text-brand-navy">
                 <span className="sr-only">Step {index + 1}: </span>
                 {title}
               </h3>
@@ -177,7 +191,7 @@ export function HowItWorks() {
 
 export function WhatWeCheck() {
   return (
-    <section aria-labelledby="what-we-check" className="bg-brand-mist py-16 sm:py-24">
+    <section aria-labelledby="what-we-check" className="bg-brand-ivory py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           id="what-we-check"
@@ -189,15 +203,15 @@ export function WhatWeCheck() {
           {CHECKS.map(({ title, text, icon: Icon }) => (
             <li
               key={title}
-              className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-brand-mist-dark"
+              className="group rounded-2xl border-t-2 border-brand-gold-bright bg-white p-6 shadow-sm ring-1 ring-brand-ivory-dark transition-shadow hover:shadow-lg"
             >
               <span
                 aria-hidden="true"
-                className="flex size-11 items-center justify-center rounded-xl bg-brand-mist text-brand-teal-dark"
+                className="flex size-12 items-center justify-center rounded-full bg-brand-navy text-brand-gold-light"
               >
                 <Icon className="size-6" />
               </span>
-              <h3 className="mt-4 text-lg font-semibold text-slate-900">{title}</h3>
+              <h3 className="mt-5 font-display text-xl font-semibold text-brand-navy">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
             </li>
           ))}
@@ -218,23 +232,25 @@ export function TransparencySection() {
           intro="Measured results and AI suggestions are kept apart and clearly labelled on screen and in the PDF."
         />
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <article className="rounded-2xl border border-slate-200 p-6 sm:p-8">
+          <article className="rounded-2xl border border-brand-ivory-dark bg-brand-cream p-6 sm:p-8">
             <Badge tone="brand" icon={<BadgeCheck aria-hidden="true" className="size-3.5" />}>
               Measured data
             </Badge>
-            <h3 className="mt-4 text-xl font-semibold text-slate-900">Google PageSpeed Insights</h3>
+            <h3 className="mt-4 font-display text-2xl font-semibold text-brand-navy">
+              Google PageSpeed Insights
+            </h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-700">
               <li className="flex gap-2">
                 <CircleCheck
                   aria-hidden="true"
-                  className="mt-0.5 size-4 shrink-0 text-brand-teal"
+                  className="mt-0.5 size-4 shrink-0 text-brand-gold"
                 />
                 Scores, speed metrics and issues come straight from Google&apos;s Lighthouse tests.
               </li>
               <li className="flex gap-2">
                 <CircleCheck
                   aria-hidden="true"
-                  className="mt-0.5 size-4 shrink-0 text-brand-teal"
+                  className="mt-0.5 size-4 shrink-0 text-brand-gold"
                 />
                 We never edit, round up or estimate a score. If a test fails, we show &ldquo;Not
                 available&rdquo; and say why.
@@ -242,22 +258,24 @@ export function TransparencySection() {
               <li className="flex gap-2">
                 <CircleCheck
                   aria-hidden="true"
-                  className="mt-0.5 size-4 shrink-0 text-brand-teal"
+                  className="mt-0.5 size-4 shrink-0 text-brand-gold"
                 />
                 Every result shows the date it was measured. Results can change over time.
               </li>
             </ul>
           </article>
-          <article className="rounded-2xl border border-slate-200 p-6 sm:p-8">
+          <article className="rounded-2xl border border-brand-ivory-dark bg-brand-cream p-6 sm:p-8">
             <Badge tone="info" icon={<Bot aria-hidden="true" className="size-3.5" />}>
               AI suggestion
             </Badge>
-            <h3 className="mt-4 text-xl font-semibold text-slate-900">Claude by Anthropic</h3>
+            <h3 className="mt-4 font-display text-2xl font-semibold text-brand-navy">
+              Claude by Anthropic
+            </h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-700">
               <li className="flex gap-2">
                 <CircleCheck
                   aria-hidden="true"
-                  className="mt-0.5 size-4 shrink-0 text-brand-teal"
+                  className="mt-0.5 size-4 shrink-0 text-brand-gold"
                 />
                 Turns the measured issues into plain-language actions with the reason and business
                 benefit.
@@ -265,14 +283,14 @@ export function TransparencySection() {
               <li className="flex gap-2">
                 <CircleCheck
                   aria-hidden="true"
-                  className="mt-0.5 size-4 shrink-0 text-brand-teal"
+                  className="mt-0.5 size-4 shrink-0 text-brand-gold"
                 />
                 Only sees the website address and its measured results, never your name or email.
               </li>
               <li className="flex gap-2">
                 <CircleCheck
                   aria-hidden="true"
-                  className="mt-0.5 size-4 shrink-0 text-brand-teal"
+                  className="mt-0.5 size-4 shrink-0 text-brand-gold"
                 />
                 Always labelled as AI. It can make mistakes, so treat it as expert advice to review.
               </li>
@@ -283,7 +301,7 @@ export function TransparencySection() {
           {ATTRIBUTION.footer}{" "}
           <Link
             href="/privacy"
-            className="font-medium text-brand-teal-dark underline underline-offset-2"
+            className="font-medium text-brand-gold-dark underline underline-offset-2"
           >
             Read our privacy notice
           </Link>
@@ -296,20 +314,21 @@ export function TransparencySection() {
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="final-cta" className="bg-brand-mist py-16 sm:py-20">
+    <section aria-labelledby="final-cta" className="bg-brand-ivory py-16 sm:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="rounded-3xl bg-brand-navy px-6 py-12 text-center text-white sm:px-12">
-          <h2 id="final-cta" className="text-3xl font-semibold tracking-tight">
+        <div className="relative overflow-hidden rounded-3xl bg-brand-navy px-6 py-14 text-center text-white ring-1 ring-brand-gold-bright/40 sm:px-12">
+          <div
+            aria-hidden="true"
+            className="absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-brand-gold-bright/10 blur-3xl"
+          />
+          <h2 id="final-cta" className="relative text-3xl font-semibold sm:text-4xl">
             Ready to see how your website performs?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-slate-300">
+          <p className="relative mx-auto mt-4 max-w-xl text-slate-300">
             Get your free audit now. If you want help with the fixes, the team at {SITE.companyName}{" "}
             can follow up, only if you ask.
           </p>
-          <Link
-            href="#audit"
-            className={buttonClasses({ variant: "inverse", size: "lg", className: "mt-8" })}
-          >
+          <Link href="#audit" className={buttonClasses({ size: "lg", className: "relative mt-8" })}>
             Run my free audit
             <ArrowRight aria-hidden="true" className="size-5" />
           </Link>

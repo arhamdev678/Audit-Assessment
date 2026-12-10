@@ -24,7 +24,7 @@ export function Checkbox({ id, label, description, error, className, ...props }:
           aria-describedby={describedBy}
           aria-invalid={error ? true : undefined}
           className={cn(
-            "mt-0.5 size-5 shrink-0 cursor-pointer rounded border-slate-400 accent-brand-teal-dark",
+            "mt-0.5 size-5 shrink-0 cursor-pointer rounded border-slate-400 accent-brand-gold-dark",
             "disabled:cursor-not-allowed",
           )}
           {...props}

@@ -20,7 +20,7 @@ export function LeadContactCard({ lead }: { lead: LeadDetail }) {
             <dd>
               <a
                 href={`mailto:${lead.email}`}
-                className="font-medium break-all text-brand-teal-dark underline underline-offset-2"
+                className="font-medium break-all text-brand-gold-dark underline underline-offset-2"
               >
                 {lead.email}
               </a>

@@ -29,7 +29,7 @@ export function EmptyState({
     >
       <div
         aria-hidden="true"
-        className="flex size-12 items-center justify-center rounded-full bg-brand-mist text-brand-teal-dark"
+        className="flex size-12 items-center justify-center rounded-full bg-brand-ivory text-brand-gold-dark"
       >
         {icon ?? <Inbox className="size-6" />}
       </div>

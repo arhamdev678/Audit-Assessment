@@ -39,7 +39,7 @@ async function LeadDetailData({ params }: Pick<PageProps<"/admin/leads/[id]">, "
         eyebrow={
           <Link
             href="/admin/leads"
-            className="inline-flex items-center gap-1 font-medium text-brand-teal-dark hover:underline"
+            className="inline-flex items-center gap-1 font-medium text-brand-gold-dark hover:underline"
           >
             <ArrowLeft aria-hidden="true" className="size-4" />
             All leads

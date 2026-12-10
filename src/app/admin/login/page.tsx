@@ -12,10 +12,16 @@ export const metadata: Metadata = { title: "Team sign in — NEXORA AI" };
 export default function LoginPage({ searchParams }: PageProps<"/admin/login">) {
   return (
     <div className="grid flex-1 lg:grid-cols-2">
-      <div className="hidden flex-col justify-between bg-brand-navy p-12 text-white lg:flex">
+      <div className="relative hidden flex-col justify-between overflow-hidden border-r border-brand-gold-bright/30 bg-brand-navy p-12 text-white lg:flex">
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-40 -left-40 size-[30rem] rounded-full bg-brand-gold-bright/10 blur-3xl"
+        />
         <Logo tone="light" />
-        <div>
-          <p className="text-3xl font-semibold tracking-tight">Every lead starts with real data.</p>
+        <div className="relative">
+          <p className="font-display text-4xl leading-tight font-semibold">
+            Every lead starts with <span className="text-brand-gold-light italic">real data.</span>
+          </p>
           <p className="mt-3 max-w-md text-slate-300">
             Review audits, follow up on leads and build proposals from measured findings.
           </p>
@@ -39,7 +45,7 @@ export default function LoginPage({ searchParams }: PageProps<"/admin/login">) {
           <LoginForm />
           <Link
             href="/"
-            className="block text-sm text-brand-teal-dark underline underline-offset-2"
+            className="block text-sm text-brand-gold-dark underline underline-offset-2"
           >
             Back to the public site
           </Link>

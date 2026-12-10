@@ -42,13 +42,13 @@ function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () 
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                 isCurrent
-                  ? "bg-white/10 text-white"
+                  ? "bg-brand-gold-bright/15 text-brand-gold-light ring-1 ring-brand-gold-bright/25"
                   : "text-slate-300 hover:bg-white/5 hover:text-white",
               )}
             >
               <Icon
                 aria-hidden="true"
-                className={cn("size-5", isCurrent ? "text-brand-teal-light" : "text-slate-400")}
+                className={cn("size-5", isCurrent ? "text-brand-gold-light" : "text-slate-400")}
               />
               {label}
             </Link>
@@ -65,7 +65,7 @@ function UserCard({ user, logout }: Pick<AdminShellProps, "user" | "logout">) {
       <div className="flex items-center gap-3">
         <span
           aria-hidden="true"
-          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-teal-dark text-sm font-semibold text-white"
+          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-gold-bright font-display text-sm font-bold text-brand-navy-dark"
         >
           {user.name.slice(0, 1).toUpperCase()}
         </span>
@@ -85,8 +85,8 @@ export function AdminShell({ user, logout, children }: AdminShellProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen flex-1 flex-col bg-slate-50 lg:flex-row">
-      <aside className="hidden w-64 shrink-0 flex-col bg-brand-navy px-4 py-5 lg:sticky lg:top-0 lg:flex lg:h-screen">
+    <div className="flex min-h-screen flex-1 flex-col bg-brand-cream lg:flex-row">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-brand-gold-bright/30 bg-brand-navy px-4 py-5 lg:sticky lg:top-0 lg:flex lg:h-screen">
         <Link href="/admin" className="mb-8 rounded-md px-2" aria-label="NEXORA AI dashboard">
           <Logo tone="light" />
         </Link>

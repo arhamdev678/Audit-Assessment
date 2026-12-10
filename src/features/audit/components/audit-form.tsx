@@ -174,8 +174,8 @@ export function AuditForm() {
   }
 
   return (
-    <div className="rounded-2xl bg-white p-5 text-slate-900 shadow-2xl ring-1 ring-black/5 sm:p-7">
-      <h2 className="text-xl font-semibold">Run a free website audit</h2>
+    <div className="rounded-2xl border-t-4 border-brand-gold-bright bg-white p-5 text-slate-900 shadow-2xl ring-1 ring-black/5 sm:p-7">
+      <h2 className="text-2xl font-semibold text-brand-navy">Run a free website audit</h2>
       <p className="mt-1 text-sm text-slate-600">
         Mobile and desktop tests, explained in plain language.
       </p>
@@ -322,7 +322,7 @@ export function AuditForm() {
 
         {phase === "submitting" ? <AuditProgress elapsedMs={elapsedMs} /> : null}
         {phase === "redirecting" ? (
-          <p role="status" className="text-sm font-medium text-brand-teal-dark">
+          <p role="status" className="text-sm font-medium text-brand-gold-dark">
             Done! Opening your results…
           </p>
         ) : null}
@@ -338,7 +338,7 @@ export function AuditForm() {
             {DATA_NOTICE.short}{" "}
             <Link
               href="/privacy"
-              className="font-medium text-brand-teal-dark underline underline-offset-2"
+              className="font-medium text-brand-gold-dark underline underline-offset-2"
             >
               Privacy notice
             </Link>

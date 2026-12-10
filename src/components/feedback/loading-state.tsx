@@ -17,7 +17,7 @@ export function LoadingState({ label = "Loading…", className }: LoadingStatePr
         className,
       )}
     >
-      <Spinner className="size-7 text-brand-teal" />
+      <Spinner className="size-7 text-brand-gold" />
       <p className="text-sm font-medium">{label}</p>
     </div>
   );

@@ -33,19 +33,18 @@ export function Logo({ tone = "dark", className, isMarkOnly = false }: LogoProps
           cx="23.5"
           cy="10.5"
           r="3.25"
-          className="fill-brand-teal stroke-brand-navy"
+          className="fill-brand-gold-bright stroke-brand-navy"
           strokeWidth="1.5"
         />
       </svg>
       <span
         className={cn(
-          "text-lg font-bold tracking-wider",
+          "font-display text-xl font-bold tracking-wide",
           isLight ? "text-white" : "text-brand-navy",
           isMarkOnly && "sr-only",
         )}
       >
-        NEXORA{" "}
-        <span className={isLight ? "text-brand-teal-light" : "text-brand-teal-dark"}>AI</span>
+        NEXORA <span className={isLight ? "text-brand-gold-light" : "text-brand-gold"}>AI</span>
       </span>
       <span className="sr-only"> — {SITE.tagline}</span>
     </span>

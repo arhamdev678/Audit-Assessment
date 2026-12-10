@@ -20,7 +20,7 @@ function StatCard({ label, value, icon }: { label: string; value: number; icon: 
     <Card className="p-5">
       <dt className="flex items-start justify-between gap-3 text-sm font-medium text-slate-600">
         {label}
-        <span aria-hidden="true" className="rounded-lg bg-brand-mist p-2 text-brand-teal-dark">
+        <span aria-hidden="true" className="rounded-lg bg-brand-ivory p-2 text-brand-gold-dark">
           {icon}
         </span>
       </dt>
@@ -42,7 +42,7 @@ function LeadPipeline({ stats }: { stats: DashboardStats }) {
             <div className="flex items-baseline justify-between gap-2 text-sm">
               <Link
                 href={`/admin/leads?status=${status}`}
-                className="font-medium text-slate-800 underline-offset-2 hover:text-brand-teal-dark hover:underline"
+                className="font-medium text-slate-800 underline-offset-2 hover:text-brand-gold-dark hover:underline"
               >
                 {LEAD_STATUS_LABELS[status]}
               </Link>
@@ -54,7 +54,7 @@ function LeadPipeline({ stats }: { stats: DashboardStats }) {
               aria-hidden="true"
               className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100"
             >
-              <div className="h-full rounded-full bg-brand-teal" style={{ width: `${percent}%` }} />
+              <div className="h-full rounded-full bg-brand-gold" style={{ width: `${percent}%` }} />
             </div>
           </li>
         );
@@ -117,7 +117,7 @@ export function DashboardOverview({ stats, recentLeads }: DashboardOverviewProps
             </h2>
             <Link
               href="/admin/leads"
-              className="text-sm font-medium text-brand-teal-dark underline underline-offset-2"
+              className="text-sm font-medium text-brand-gold-dark underline underline-offset-2"
             >
               View all leads
             </Link>

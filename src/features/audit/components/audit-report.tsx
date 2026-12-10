@@ -73,7 +73,7 @@ export function AuditReport({ audit, actions, aiSection, followUp }: AuditReport
           </span>
         </div>
         <div>
-          <p className="text-sm font-semibold tracking-wider text-brand-teal-dark uppercase">
+          <p className="text-sm font-semibold tracking-wider text-brand-gold-dark uppercase">
             Website audit
           </p>
           <h1 className="mt-1 text-3xl font-semibold tracking-tight break-words text-slate-900 sm:text-4xl">
@@ -84,7 +84,7 @@ export function AuditReport({ audit, actions, aiSection, followUp }: AuditReport
               href={audit.url}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="mt-2 inline-flex max-w-full items-center gap-1.5 text-sm break-all text-brand-teal-dark underline underline-offset-2"
+              className="mt-2 inline-flex max-w-full items-center gap-1.5 text-sm break-all text-brand-gold-dark underline underline-offset-2"
             >
               {audit.url}
               <ExternalLink aria-hidden="true" className="size-3.5 shrink-0" />
@@ -98,7 +98,7 @@ export function AuditReport({ audit, actions, aiSection, followUp }: AuditReport
           {actions}
           <a
             href="#follow-up"
-            className="inline-flex min-h-10 items-center rounded-lg px-4 text-sm font-medium text-brand-teal-dark hover:bg-brand-mist"
+            className="inline-flex min-h-10 items-center rounded-lg px-4 text-sm font-medium text-brand-gold-dark hover:bg-brand-ivory"
           >
             Get expert help with the fixes
           </a>

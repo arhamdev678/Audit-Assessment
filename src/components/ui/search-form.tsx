@@ -60,7 +60,7 @@ export function SearchForm({
       {defaultValue && clearHref ? (
         <Link
           href={clearHref}
-          className="px-2 py-2 text-sm font-medium text-brand-teal-dark underline underline-offset-2"
+          className="px-2 py-2 text-sm font-medium text-brand-gold-dark underline underline-offset-2"
         >
           Clear
         </Link>

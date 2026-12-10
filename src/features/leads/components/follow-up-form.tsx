@@ -170,7 +170,7 @@ export function FollowUpForm({ auditId, isAlreadyRequested = false }: FollowUpFo
           {DATA_NOTICE.short}{" "}
           <Link
             href="/privacy"
-            className="font-medium text-brand-teal-dark underline underline-offset-2"
+            className="font-medium text-brand-gold-dark underline underline-offset-2"
           >
             Privacy notice
           </Link>

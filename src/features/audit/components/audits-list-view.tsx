@@ -98,7 +98,7 @@ export function AuditsListView({ result, filters }: AuditsListViewProps) {
                     <Link
                       href={`/audit/${audit.id}`}
                       target="_blank"
-                      className="inline-flex items-center gap-1 font-medium whitespace-nowrap text-brand-teal-dark underline underline-offset-2"
+                      className="inline-flex items-center gap-1 font-medium whitespace-nowrap text-brand-gold-dark underline underline-offset-2"
                     >
                       View report
                       <ExternalLink aria-hidden="true" className="size-3.5" />

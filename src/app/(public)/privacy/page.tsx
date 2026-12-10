@@ -64,7 +64,7 @@ export default function PrivacyPage() {
   return (
     <article className="mx-auto w-full max-w-3xl space-y-10 px-4 py-12 sm:px-6 sm:py-16">
       <header className="space-y-3">
-        <p className="text-sm font-semibold tracking-wider text-brand-teal-dark uppercase">
+        <p className="text-sm font-semibold tracking-wider text-brand-gold-dark uppercase">
           Privacy notice
         </p>
         <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
           details you gave us, email{" "}
           <a
             href={`mailto:${SITE.contactEmail}`}
-            className="font-medium text-brand-teal-dark underline underline-offset-2"
+            className="font-medium text-brand-gold-dark underline underline-offset-2"
           >
             {SITE.contactEmail}
           </a>{" "}

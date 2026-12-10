@@ -42,7 +42,7 @@ export function ProposalsTable({ proposals }: { proposals: ProposalListItem[] })
               <Td>
                 <Link
                   href={`/admin/proposals/${proposal.id}`}
-                  className="font-medium text-slate-900 underline-offset-2 hover:text-brand-teal-dark hover:underline"
+                  className="font-medium text-slate-900 underline-offset-2 hover:text-brand-gold-dark hover:underline"
                 >
                   {proposal.title}
                 </Link>

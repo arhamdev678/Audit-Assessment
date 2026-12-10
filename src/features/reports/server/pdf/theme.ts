@@ -6,12 +6,15 @@ import type { Priority } from "@/features/recommendations/recommendations.types"
 
 /** Brand palette. Status is never shown by colour alone: every coloured value also has text. */
 export const COLORS = {
-  navy: "#0F2A44",
-  teal: "#14857F",
+  navy: "#0E1B3D",
+  /** Antique gold: rules and accents (brand-gold on screen). */
+  gold: "#A07B2C",
+  /** Calm blue for LOW severity, distinct from the gold accents and the amber "average" colour. */
+  low: "#2B4C8C",
   text: "#1F2933",
   muted: "#52606D",
-  border: "#D9E2EC",
-  surface: "#F0F4F8",
+  border: "#E8DCC0",
+  surface: "#F7F2E6",
   white: "#FFFFFF",
   good: "#0B7A4B",
   average: "#A15C07",
@@ -24,14 +27,14 @@ export const FONTS = { regular: "Helvetica", bold: "Helvetica-Bold" } as const;
 export const SEVERITY_COLORS = {
   HIGH: COLORS.poor,
   MEDIUM: COLORS.average,
-  LOW: COLORS.teal,
+  LOW: COLORS.low,
   INFO: COLORS.muted,
 } as const satisfies Record<Severity, string>;
 
 export const PRIORITY_COLORS = {
   HIGH: COLORS.poor,
   MEDIUM: COLORS.average,
-  LOW: COLORS.teal,
+  LOW: COLORS.low,
 } as const satisfies Record<Priority, string>;
 
 /** Colour for a 0–100 score; neutral when the score is not available. */
@@ -62,7 +65,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 40,
     backgroundColor: COLORS.navy,
     borderBottomWidth: 4,
-    borderBottomColor: COLORS.teal,
+    borderBottomColor: COLORS.gold,
     color: COLORS.white,
   },
   headerCompany: { fontFamily: FONTS.bold, fontSize: 14 },
@@ -93,7 +96,7 @@ export const styles = StyleSheet.create({
     marginBottom: 6,
     paddingBottom: 3,
     borderBottomWidth: 1.5,
-    borderBottomColor: COLORS.teal,
+    borderBottomColor: COLORS.gold,
   },
   subheading: {
     fontFamily: FONTS.bold,

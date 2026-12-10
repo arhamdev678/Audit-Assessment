@@ -481,7 +481,7 @@ export function ProposalEditor({ proposal }: { proposal: ProposalView }) {
             <p className="break-all text-slate-600">{proposal.lead.email}</p>
             <Link
               href={`/admin/leads/${proposal.lead.id}`}
-              className="inline-block pt-1 font-medium text-brand-teal-dark underline underline-offset-2"
+              className="inline-block pt-1 font-medium text-brand-gold-dark underline underline-offset-2"
             >
               Open lead
             </Link>
@@ -489,7 +489,7 @@ export function ProposalEditor({ proposal }: { proposal: ProposalView }) {
               <Link
                 href={`/audit/${proposal.audit.id}`}
                 target="_blank"
-                className="block font-medium text-brand-teal-dark underline underline-offset-2"
+                className="block font-medium text-brand-gold-dark underline underline-offset-2"
               >
                 Audit report ({formatDate(proposal.audit.createdAt)})
                 <span className="sr-only"> (opens in a new tab)</span>
