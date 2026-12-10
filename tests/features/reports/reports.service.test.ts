@@ -97,7 +97,7 @@ const AUDIT: AuditView = {
         findingIds: ["meta-description"],
       },
     ],
-    model: "claude-test",
+    model: "gemini-test",
     generatedAt: "2026-12-09T09:15:00.000Z",
   },
 };

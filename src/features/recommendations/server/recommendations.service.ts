@@ -1,7 +1,7 @@
 import "server-only";
 import { findAuditView } from "@/features/audit/server/audit.service";
 import type { AiView } from "@/features/recommendations/recommendations.types";
-import { requestRecommendations } from "@/features/recommendations/server/anthropic.client";
+import { requestRecommendations } from "@/features/recommendations/server/gemini.client";
 import { groundRecommendations } from "@/features/recommendations/server/grounding";
 import {
   buildRecommendationsPrompt,
@@ -11,7 +11,7 @@ import {
   saveAiFailure,
   saveAiSuccess,
 } from "@/features/recommendations/server/recommendations.repository";
-import { AppError, messageForCode } from "@/lib/errors";
+import { AppError, isAppError, messageForCode } from "@/lib/errors";
 import { logger } from "@/lib/logger";
 
 /**
@@ -28,20 +28,24 @@ const NOTHING_TO_ANALYSE: AiView = {
   generatedAt: null,
 };
 
-const FAILED_VIEW: AiView = {
-  status: "FAILED",
-  errorCode: "AI_UNAVAILABLE",
-  errorMessage: messageForCode("AI_UNAVAILABLE"),
-  summary: null,
-  recommendations: [],
-  model: null,
-  generatedAt: null,
-};
+type AiFailureCode = "AI_UNAVAILABLE" | "AI_QUOTA";
+
+function failedView(code: AiFailureCode): AiView {
+  return {
+    status: "FAILED",
+    errorCode: code,
+    errorMessage: messageForCode(code),
+    summary: null,
+    recommendations: [],
+    model: null,
+    generatedAt: null,
+  };
+}
 
 /**
  * Runs (or retries) the AI step for an audit using ONLY its measured findings (no personal data).
  * Idempotent: if aiStatus is already SUCCESS, returns the stored result without calling the model.
- * On model failure it stores aiStatus = FAILED + AI_UNAVAILABLE and RETURNS the AiView (no throw),
+ * On model failure it stores aiStatus = FAILED + AI_UNAVAILABLE (or AI_QUOTA) and RETURNS the AiView (no throw),
  * so measured results are never affected.
  * @throws AppError NOT_FOUND (unknown audit)
  */
@@ -86,13 +90,18 @@ export async function generateRecommendations(auditId: string): Promise<AiView> 
     };
   } catch (error) {
     // Recommendations are optional: log, remember the failure, and let the page offer a retry.
+    // A used-up quota is stored as AI_QUOTA so the page says "AI limit is full" and does not
+    // call the model again on reload.
+    const code: AiFailureCode =
+      isAppError(error) && error.code === "AI_QUOTA" ? "AI_QUOTA" : "AI_UNAVAILABLE";
     logger.warn("ai.recommendations_failed", {
       auditId,
+      code,
       promptVersion: PROMPT_VERSION,
       durationMs: Date.now() - startedAt,
       error,
     });
-    await saveAiFailure(auditId, "AI_UNAVAILABLE");
-    return FAILED_VIEW;
+    await saveAiFailure(auditId, code);
+    return failedView(code);
   }
 }

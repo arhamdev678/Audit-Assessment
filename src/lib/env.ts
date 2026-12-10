@@ -20,8 +20,8 @@ const envSchema = z.object({
    */
   PAGESPEED_API_KEY: optionalSecret,
   /** Optional: without a key the AI step fails gracefully with AI_UNAVAILABLE. */
-  ANTHROPIC_API_KEY: optionalSecret,
-  ANTHROPIC_MODEL: z.string().min(1).default("claude-sonnet-5-5"),
+  GEMINI_API_KEY: optionalSecret,
+  GEMINI_MODEL: z.string().min(1).default("gemini-3.5-flash"),
   SESSION_SECRET: z.string().min(32, "SESSION_SECRET must be at least 32 characters"),
   APP_URL: z.url(),
 });

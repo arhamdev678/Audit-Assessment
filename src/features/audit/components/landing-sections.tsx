@@ -269,7 +269,7 @@ export function TransparencySection() {
               AI suggestion
             </Badge>
             <h3 className="mt-4 font-display text-2xl font-semibold text-brand-navy">
-              Claude by Anthropic
+              Gemini by Google
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-700">
               <li className="flex gap-2">

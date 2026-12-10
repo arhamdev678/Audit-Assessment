@@ -3,7 +3,7 @@ import { generateRecommendations } from "@/features/recommendations/server/recom
 import { ok, withApiHandler } from "@/lib/api-handler";
 import { enforceRateLimit, getClientIp } from "@/lib/rate-limit";
 
-/** One model call (45 s timeout, 1 SDK retry) plus two small DB queries. */
+/** One Gemini call (45 s timeout, at most 1 retry on 5xx/network errors) plus two small DB queries. */
 export const maxDuration = 120;
 
 export const POST = withApiHandler(

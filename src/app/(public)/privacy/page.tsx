@@ -20,7 +20,7 @@ const COLLECTED = [
 const PROCESSORS = [
   ["Google PageSpeed Insights", "Tests the website address you enter. Receives only the address."],
   [
-    "Anthropic (Claude)",
+    "Google Gemini",
     "Writes recommendations. Receives only the address and its measured results, never your name, email, business name or message.",
   ],
   ["Neon", "Hosts our database in the cloud, where audits and follow-up requests are stored."],

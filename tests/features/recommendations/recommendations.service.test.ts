@@ -1,16 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AuditView, DeviceResultView } from "@/features/audit/audit.types";
 import { findAuditView } from "@/features/audit/server/audit.service";
-import { requestRecommendations } from "@/features/recommendations/server/anthropic.client";
+import { requestRecommendations } from "@/features/recommendations/server/gemini.client";
 import {
   saveAiFailure,
   saveAiSuccess,
 } from "@/features/recommendations/server/recommendations.repository";
 import { generateRecommendations } from "@/features/recommendations/server/recommendations.service";
-import { AppError } from "@/lib/errors";
+import { AppError, messageForCode } from "@/lib/errors";
 
 vi.mock("@/features/audit/server/audit.service", () => ({ findAuditView: vi.fn() }));
-vi.mock("@/features/recommendations/server/anthropic.client", () => ({
+vi.mock("@/features/recommendations/server/gemini.client", () => ({
   requestRecommendations: vi.fn(),
 }));
 vi.mock("@/features/recommendations/server/recommendations.repository", () => ({
@@ -155,7 +155,7 @@ describe("generateRecommendations", () => {
     vi.mocked(findAuditView).mockResolvedValue(auditView());
     vi.mocked(requestRecommendations).mockResolvedValue({
       output: VALID_OUTPUT,
-      model: "claude-test",
+      model: "gemini-test",
     });
 
     const result = await generateRecommendations("audit_1");
@@ -166,7 +166,7 @@ describe("generateRecommendations", () => {
     ]);
     expect(saveAiSuccess).toHaveBeenCalledWith(
       "audit_1",
-      expect.objectContaining({ model: "claude-test", summary: VALID_OUTPUT.summary }),
+      expect.objectContaining({ model: "gemini-test", summary: VALID_OUTPUT.summary }),
     );
     const prompt = vi.mocked(requestRecommendations).mock.calls[0]?.[0];
     expect(prompt?.user).toContain("Mobile:");
@@ -188,11 +188,27 @@ describe("generateRecommendations", () => {
     expect(saveAiSuccess).not.toHaveBeenCalled();
   });
 
+  it("stores AI_QUOTA with the 'limit is full' message when the AI quota is used up", async () => {
+    vi.mocked(findAuditView).mockResolvedValue(auditView());
+    vi.mocked(requestRecommendations).mockRejectedValue(
+      new AppError("AI_QUOTA", undefined, { retryAfterSeconds: 30 }),
+    );
+
+    const result = await generateRecommendations("audit_1");
+
+    expect(result).toMatchObject({
+      status: "FAILED",
+      errorCode: "AI_QUOTA",
+      errorMessage: messageForCode("AI_QUOTA"),
+    });
+    expect(saveAiFailure).toHaveBeenCalledWith("audit_1", "AI_QUOTA");
+  });
+
   it("treats a reply that does not match the schema as a failure", async () => {
     vi.mocked(findAuditView).mockResolvedValue(auditView());
     vi.mocked(requestRecommendations).mockResolvedValue({
       output: { nope: true },
-      model: "claude-test",
+      model: "gemini-test",
     });
 
     const result = await generateRecommendations("audit_1");

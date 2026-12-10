@@ -40,6 +40,11 @@ export const ERROR_CATALOG = {
     message: "Recommendations are not available right now. Your scores are saved.",
     retryable: true,
   },
+  AI_QUOTA: {
+    status: 503,
+    message: "The AI limit is full right now. Please try again later. Your scores are saved.",
+    retryable: true,
+  },
   RATE_LIMITED: {
     status: 429,
     message: "Too many requests. Please wait a moment and try again.",

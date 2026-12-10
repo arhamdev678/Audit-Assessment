@@ -62,3 +62,15 @@
     scroll-margin-top: 5rem;
   }
 }
+
+/* Toast entrance (used with motion-safe: only when the user allows animation). */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

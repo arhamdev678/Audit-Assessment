@@ -8,7 +8,7 @@ import type {
   FindingCategory,
   Severity,
 } from "@/features/audit/audit.types";
-import type { RecommendationsPrompt } from "@/features/recommendations/server/anthropic.client";
+import type { RecommendationsPrompt } from "@/features/recommendations/server/gemini.client";
 
 /** Bump when the wording changes, so stored results can be traced to a prompt version. */
 export const PROMPT_VERSION = "2026-12-09.1";

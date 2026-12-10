@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { EmptyState } from "@/components/feedback/empty-state";
 import { ErrorState } from "@/components/feedback/error-state";
 import { LoadingState } from "@/components/feedback/loading-state";
+import { Toast } from "@/components/feedback/toast";
 import { Badge } from "@/components/ui/badge";
 import { ATTRIBUTION } from "@/config/site";
 import { RecommendationCard } from "@/features/recommendations/components/recommendation-card";
@@ -48,7 +49,9 @@ export function AiRecommendations({
 }: AiRecommendationsProps) {
   const [ai, setAi] = useState<AiView>(initialAi);
   const [requestError, setRequestError] = useState<RequestError | null>(null);
+  const [isQuotaToastOpen, setIsQuotaToastOpen] = useState(false);
   const hasStartedRef = useRef(false);
+  const closeQuotaToast = useCallback(() => setIsQuotaToastOpen(false), []);
 
   const isGenerating = canGenerate && ai.status === "PENDING" && requestError === null;
 
@@ -58,6 +61,10 @@ export function AiRecommendations({
     });
     if (response.ok) setAi(response.data);
     else setRequestError(response.error);
+    // The AI provider's limit is used up: say so clearly. The server stops calling the
+    // provider until its limit resets, so retrying here costs no extra AI request.
+    const code = response.ok ? response.data.errorCode : response.error.code;
+    if (code === "AI_QUOTA") setIsQuotaToastOpen(true);
   }, [auditId]);
 
   useEffect(() => {
@@ -130,6 +137,13 @@ export function AiRecommendations({
           <RecommendationGroups ai={ai} findingTitles={findingTitles} />
         )}
       </div>
+      {isQuotaToastOpen ? (
+        <Toast
+          title="AI limit reached"
+          message="The AI limit is full right now. Please try again later. Your scores and PDF report are ready."
+          onClose={closeQuotaToast}
+        />
+      ) : null}
     </section>
   );
 }

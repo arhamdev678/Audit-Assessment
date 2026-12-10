@@ -34,7 +34,10 @@ export const PAGESPEED = {
 
 export const AI = {
   timeoutMs: 45_000,
+  /** Extra attempts for network errors, timeouts and 5xx only. A quota error (429) is never retried. */
   maxRetries: 1,
+  /** After a quota error, skip calling the model for this long (unless Google sends its own delay). */
+  quotaCooldownSeconds: 60,
   /** Thinking tokens count against this limit on current models, so leave headroom. */
   maxOutputTokens: 8_000,
   /** Cap findings sent to the model to keep prompts small and grounded. */
