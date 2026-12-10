@@ -130,7 +130,7 @@ model AuditResult {
   audit     Audit      @relation(fields: [auditId], references: [id], onDelete: Cascade)
   device    Device
   status    StepStatus @default(PENDING)
-  /// Error code from docs/CONVENTIONS.md (e.g. SITE_UNREACHABLE) when status = FAILED.
+  /// Error code from src/lib/errors.ts (e.g. SITE_UNREACHABLE) when status = FAILED.
   errorCode String?    @db.VarChar(40)
 
   // Category scores (only categories PageSpeed actually returned)

@@ -5,7 +5,8 @@ import { AppError } from "@/lib/errors";
 
 /**
  * SSRF guard. Every visitor URL goes through `assertPublicUrl` before PageSpeed or any fetch.
- * Rules: docs/CONVENTIONS.md §7 "SSRF guard".
+ * Rules: http/https only, no credentials, ports 80/443 only, no internal host names, and every
+ * DNS answer must be a public unicast address.
  */
 
 declare const safePublicUrlBrand: unique symbol;

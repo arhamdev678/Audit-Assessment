@@ -7,7 +7,7 @@ All JSON responses use one envelope (`src/lib/api-types.ts`):
 { ok: false, error: { code: ErrorCode, message: string, fieldErrors?: Record<string, string[]> } }
 ```
 
-Error codes, statuses and messages: `src/lib/errors.ts` (table in [CONVENTIONS.md §6](./CONVENTIONS.md)).
+Error codes, HTTP statuses and messages: `ERROR_CATALOG` in `src/lib/errors.ts`.
 PDF endpoints return `application/pdf` on success and the JSON envelope on error.
 Every route is wrapped in `withApiHandler` (`src/lib/api-handler.ts`).
 `withApiHandler` also rejects state-changing requests whose `Origin` header is not our own host (`FORBIDDEN`),

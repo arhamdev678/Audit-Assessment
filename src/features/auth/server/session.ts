@@ -11,7 +11,7 @@ import { env } from "@/lib/env";
 
 const sessionKey = toSecretKey(env.SESSION_SECRET);
 
-/** Cookie flags required by docs/CONVENTIONS.md §7. */
+/** Cookie flags: HttpOnly, Secure in production, SameSite=Lax. */
 function cookieOptions() {
   return {
     httpOnly: true,

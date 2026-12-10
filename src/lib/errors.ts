@@ -2,7 +2,7 @@
 
 /**
  * The only error codes the app may return. Each has an HTTP status, a safe user-facing
- * message, and whether the UI should offer a Retry button. See docs/CONVENTIONS.md §6.
+ * message, and whether the UI should offer a Retry button.
  */
 export const ERROR_CATALOG = {
   INVALID_URL: {

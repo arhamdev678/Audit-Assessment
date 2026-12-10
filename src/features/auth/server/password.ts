@@ -1,7 +1,7 @@
 import "server-only";
 import bcrypt from "bcryptjs";
 
-/** docs/CONVENTIONS.md §7: bcrypt cost 12. */
+/** bcrypt cost 12: slow enough to resist guessing, fast enough for one sign-in. */
 export const BCRYPT_COST = 12;
 
 /**

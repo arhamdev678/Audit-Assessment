@@ -12,7 +12,7 @@ export function assertRole(session: Session | null, roles: readonly Role[]): Ses
   return session;
 }
 
-/** docs/CONVENTIONS.md §5 roles table: only ADMIN assigns leads. */
+/** ADMIN and MEMBER share the daily work; only ADMIN assigns leads. */
 export function canAssignLeads(role: Role): boolean {
   return role === "ADMIN";
 }
