@@ -42,13 +42,16 @@ function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () 
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                 isCurrent
-                  ? "bg-brand-gold-bright/15 text-brand-gold-light ring-1 ring-brand-gold-bright/25"
-                  : "text-slate-300 hover:bg-white/5 hover:text-white",
+                  ? "bg-white/10 text-white ring-1 ring-brand-gold-bright/40"
+                  : "text-white/85 hover:bg-white/5 hover:text-white",
               )}
             >
               <Icon
                 aria-hidden="true"
-                className={cn("size-5", isCurrent ? "text-brand-gold-light" : "text-slate-400")}
+                className={cn(
+                  "size-5",
+                  isCurrent ? "text-brand-gold-bright" : "text-brand-gold-light/70",
+                )}
               />
               {label}
             </Link>
