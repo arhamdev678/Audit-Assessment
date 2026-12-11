@@ -3,21 +3,15 @@
 export type RateLimitRule = { limit: number; windowSeconds: number };
 
 /** Per-requester limits. Keys are HMAC-hashed before storage (no raw IPs or emails). */
-/**
- * TEMPORARY (demo recording): public limits raised so the walkthrough is not blocked.
- * Restore afterwards: audit 5, aiRetry 10, lead 5, report 30 per hour.
- */
-const DEMO_LIMIT = 1_000;
-
 export const RATE_LIMITS = {
   /** PageSpeed + AI cost quota: keep audits per IP low. */
-  audit: { limit: DEMO_LIMIT, windowSeconds: 60 * 60 },
+  audit: { limit: 5, windowSeconds: 60 * 60 },
   /** Retrying the AI step for an audit. */
-  aiRetry: { limit: DEMO_LIMIT, windowSeconds: 60 * 60 },
+  aiRetry: { limit: 10, windowSeconds: 60 * 60 },
   /** Public follow-up requests. */
-  lead: { limit: DEMO_LIMIT, windowSeconds: 60 * 60 },
+  lead: { limit: 5, windowSeconds: 60 * 60 },
   /** PDF downloads (CPU-bound rendering). */
-  report: { limit: DEMO_LIMIT, windowSeconds: 60 * 60 },
+  report: { limit: 30, windowSeconds: 60 * 60 },
   /** Login attempts per IP + email. */
   login: { limit: 10, windowSeconds: 15 * 60 },
 } as const satisfies Record<string, RateLimitRule>;
