@@ -1,6 +1,7 @@
+import { ChevronDown } from "lucide-react";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import type { Priority, Recommendation } from "@/features/recommendations/recommendations.types";
-import { cn } from "@/lib/utils";
+import { cn, pluralize } from "@/lib/utils";
 
 const PRIORITY_META = {
   HIGH: { label: "High priority", tone: "danger", border: "border-l-red-600" },
@@ -14,23 +15,37 @@ type RecommendationCardProps = {
   findingTitles: string[];
 };
 
-/** One AI suggestion. All text is rendered as plain text (never HTML). */
+/**
+ * One AI suggestion as a compact box: title, priority and a one-line hint. Clicking it opens the
+ * full details (native <details>: keyboard accessible, no JavaScript). All text is plain text.
+ */
 export function RecommendationCard({ recommendation, findingTitles }: RecommendationCardProps) {
   const meta = PRIORITY_META[recommendation.priority];
   return (
-    <article
+    <details
       className={cn(
-        "h-full rounded-xl border border-l-4 border-slate-200 bg-white p-4",
+        "group rounded-xl border border-l-4 border-slate-200 bg-white transition-shadow open:shadow-md hover:shadow-sm",
         meta.border,
       )}
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <h4 className="min-w-0 flex-1 text-base font-semibold text-slate-900">
-          {recommendation.title}
-        </h4>
+      <summary className="flex cursor-pointer list-none items-start gap-3 rounded-xl p-4 [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1">
+          <span className="block text-base font-semibold text-slate-900">
+            {recommendation.title}
+          </span>
+          <span className="mt-1 block text-xs text-slate-600 group-open:hidden">
+            {findingTitles.length > 0
+              ? `Based on ${pluralize(findingTitles.length, "measured finding")} · click to see what to do`
+              : "Click to see what to do"}
+          </span>
+        </span>
         <Badge tone={meta.tone}>{meta.label}</Badge>
-      </div>
-      <dl className="mt-3 space-y-3 text-sm">
+        <ChevronDown
+          aria-hidden="true"
+          className="mt-0.5 size-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180"
+        />
+      </summary>
+      <dl className="space-y-3 border-t border-slate-100 px-4 pt-3 pb-4 text-sm">
         <div>
           <dt className="font-medium text-slate-900">What to do</dt>
           <dd className="mt-0.5 leading-relaxed text-slate-700">{recommendation.action}</dd>
@@ -63,6 +78,6 @@ export function RecommendationCard({ recommendation, findingTitles }: Recommenda
           </div>
         ) : null}
       </dl>
-    </article>
+    </details>
   );
 }

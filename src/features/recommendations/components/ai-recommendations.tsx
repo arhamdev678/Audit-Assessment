@@ -195,7 +195,7 @@ function RecommendationGroups({
               </span>
             </h3>
             <p className="text-sm text-slate-600">{group.intro}</p>
-            <ul className="mt-3 grid gap-4 lg:grid-cols-2">
+            <ul className="mt-3 grid items-start gap-3 lg:grid-cols-2">
               {items.map((item, index) => (
                 <li key={`${item.title}-${index}`}>
                   <RecommendationCard
